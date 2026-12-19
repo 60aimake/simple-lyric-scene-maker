@@ -334,7 +334,34 @@
   <div id="inappHelp" style="font-size:13px; line-height:1.7; margin-top:10px;"></div>
 </div>
   <h1 class="app-title">🎬 <span class="title-main">가사영상</span><span class="title-sub">사진 + 음악 + 가사 → 영상</span></h1>
-  <div class="sub"><b>음악 하나 + 사진 몇 장 + 가사</b>를 넣으면 자막이 나오는 영상이 됩니다.<br>글씨 크기 · 색상 · 글꼴도 마음대로 변경 가능.<br><b style="color:#0f9d63;">설치 없음 · 무료 · 사진과 음원은 내 기기 밖으로 나가지 않습니다.</b><details style="margin-top:6px;"><summary style="cursor:pointer;">자세히 (눌러서 보기)</summary>오디오(MP3·M4A·WAV·AAC·FLAC 등)와 동영상(MP4·MOV 등, 소리만 사용)을 모두 넣을 수 있습니다. 모든 처리는 이 페이지 안에서만 일어나고, 파일이 서버로 전송되지 않습니다.</details><div style="margin-top:8px;color:#d93025;font-weight:700;line-height:1.7;">⚠️ 만드는 중에는 새로고침(F5)을 누르지 마십시오.<br>넣어 둔 사진·음악·가사가 모두 사라집니다.<br>가사를 바꾸려면 새로고침 대신 <u>가사 파일(.txt·.lrc)을 이 화면에 끌어다 놓으십시오.</u><br>가사·영문 가사·타이밍이 한꺼번에 새것으로 바뀝니다.</div></div>
+  <div class="sub"><b>음악 하나 + 사진 몇 장 + 가사</b>를 넣으면 자막이 나오는 영상이 됩니다.<span class="warnmore"><br>글씨 크기 · 색상 · 글꼴도 마음대로 변경 가능.</span><br><b style="color:#0f9d63;">설치 없음 · 무료 · 사진과 음원은 내 기기 밖으로 나가지 않습니다.</b><details style="margin-top:6px;"><summary style="cursor:pointer;">자세히 (눌러서 보기)</summary>오디오(MP3·M4A·WAV·AAC·FLAC 등)와 동영상(MP4·MOV 등, 소리만 사용)을 모두 넣을 수 있습니다. 모든 처리는 이 페이지 안에서만 일어나고, 파일이 서버로 전송되지 않습니다.</details><div style="margin-top:8px;color:#d93025;font-weight:700;line-height:1.7;">⚠️ 만드는 중에는 새로고침(F5)을 누르지 마십시오.<span class="warnmore"><br>넣어 둔 사진·음악·가사가 모두 사라집니다.<br>가사를 바꾸려면 새로고침 대신 <u>가사 파일(.txt·.lrc)을 이 화면에 끌어다 놓으십시오.</u><br>가사·영문 가사·타이밍이 한꺼번에 새것으로 바뀝니다.</span></div></div>
+
+  <!-- 2026-12-15 : 화면이 복잡하다는 지적(친구).  설명은 접고 도움말로 몰았습니다 -->
+  <style>
+  body.lean .card .hint,
+  body.lean .card > details,
+  body.lean .sub > details,
+  body.lean .card .hint + details { display: none !important; }
+  body.lean #enBox { display: block !important; }
+  body.lean .warnmore { display: none !important; }
+  body.lean .filetip { display: block !important; }
+  .leanbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+  .leanbar button{padding:9px 14px;border-radius:9px;border:1px solid #bcd;background:#f4f8fb;
+    color:#2c3e50;font-weight:700;font-size:14px;cursor:pointer}
+  .leanbar button:active{background:#e3edf5}
+  .leanbar .on{background:#eaf7f0;border-color:#0f9d63;color:#0a6b45}
+  #helpPanel{display:none;border:2px solid #0f9d63;border-radius:10px;background:#f7fcf9;
+    padding:14px;margin:0 0 16px;line-height:1.75}
+  #helpPanel h3{margin:14px 0 6px;font-size:16px;color:#0a6b45;border-top:1px solid #d6e8de;padding-top:12px}
+  #helpPanel h3:first-of-type{border-top:0;margin-top:0;padding-top:0}
+  #helpPanel details{margin:6px 0}
+  </style>
+
+  <div class="leanbar">
+    <button type="button" id="helpBtn">❓ 도움말</button>
+    <button type="button" id="leanBtn">설명 보이기</button>
+  </div>
+  <div id="helpPanel"></div>
 
   <div class="grid">
     <div class="card">
@@ -460,6 +487,27 @@
       </div>
 
       <!-- 2026-12-08 : 기본은 접어 둔다.  쓰는 사람이 적어 화면만 길어졌다 -->
+      <!-- 2026-12-15 : 반자동 완성 — 타이밍을 저절로 나눠 일단 영상이 나오게 한다 -->
+      <div id="autoBox" style="margin-top:16px; border:2px solid #0f9d63; border-radius:10px; background:#f3fbf7; padding:14px;">
+        <div style="font-weight:800; font-size:17px; color:#0a6b45; margin-bottom:8px;">⚡ 반자동 — 덩어리마다 한 번씩</div>
+        <div style="font-size:14px; line-height:1.7; color:#33485c; margin-bottom:10px;">
+          노래를 들으면서 <b>1절 첫 줄 · 2절 첫 줄 · 마지막 줄</b>처럼
+          <b>덩어리가 바뀌는 줄에서만</b> 그 줄의 <b>⏺</b>를 누르십시오.<br>
+          사이는 저절로 채워집니다. <b>네 번만 찍어도 오차 1초 안쪽입니다.</b>
+          <span style="color:#c0392b;">노란 줄(전주·간주)은 꼭 찍으십시오 — 안 찍으면 몇 초씩 밀립니다.</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+          <button type="button" id="autoPlay" style="padding:12px 16px; font-weight:800; font-size:16px;">▶ 노래 틀기</button>
+          <button type="button" id="autoBack5" style="padding:12px;">⏪ 5초</button>
+          <span id="autoClock" style="font-weight:800; font-size:19px; color:#0a6b45;">0:00</span>
+          <span id="autoCount" style="font-size:14px; color:#45505c;">찍은 점 0개</span>
+        </div>
+        <div id="autoList" style="max-height:300px; overflow-y:auto; border:1px solid #cfe3d6; border-radius:8px; background:#fff;"></div>
+        <button type="button" id="autoBtn" style="width:100%; margin-top:10px; padding:14px; font-weight:800; font-size:16px;">⚡ 사이를 채우고 6단계로</button>
+        <button type="button" id="autoReset" style="width:100%; margin-top:6px; padding:9px; font-size:14px;">찍은 점 모두 지우기</button>
+        <div id="autoMsg" style="margin-top:10px; font-weight:700; color:#45505c; line-height:1.6;"></div>
+      </div>
+
       <details id="enBox" style="margin-top:14px;">
       <summary style="cursor:pointer; font-weight:800; font-size:17px; padding:10px 2px;">🌐 영문 가사 넣기 (선택 — 눌러서 펼치기)</summary>
       <div class="hint" style="background:#eaf7f0; border:1px solid #bfe3cd; padding:10px; border-radius:8px; line-height:1.7; margin-top:8px;">
@@ -818,7 +866,7 @@
   <div class="preview-card">
     <canvas id="canvas" width="1280" height="720"></canvas>
     <div class="progress-outer"><div class="progress-inner" id="progressBar"></div></div>
-    <div class="status" id="statusText">대기 중 · 영상을 만드는 동안 이 화면을 그대로 켜 두세요</div>
+    <div class="status" id="statusText">대기 중 — 만드는 동안 화면을 켜 두십시오</div>
     <video id="previewVideo" controls></video>
     <div id="downloadArea"></div>
     <div class="hint" style="margin-top:10px;">
@@ -836,10 +884,10 @@
   <div style="text-align:center; margin-top:28px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:12px;">
     <div><b>가사영상</b>은 무료입니다. 출처 표기를 부탁드립니다.</div>
     <div style="margin-top:6px;"><a href="https://www.youtube.com/@60ai만들기" target="_blank" style="color:#0f9d63; font-weight:800; font-size:14px; text-decoration:underline; white-space:nowrap;">사용법 영상 보기 @60ai만들기</a></div>
-    <div style="opacity:0.8; margin-top:6px;">가사영상 제작기 <b>v2.10.1</b> · 2026-12-08<br>사진 + 음악 + 가사로 자막이 흐르는 영상</div>
+    <div style="opacity:0.8; margin-top:6px;">가사영상 제작기 <b>v2.16.0</b> · 2026-12-17<br>사진 + 음악 + 가사로 자막이 흐르는 영상</div>
     <details id="verBox" style="margin-top:6px;">
       <summary style="cursor:pointer; color:#0f9d63; font-weight:700; list-style:none;">수정 이력 보기</summary>
-      <span id="appVersion" style="opacity:0.7; display:inline-block; text-align:left; margin-top:8px; line-height:1.9;">v2.10.1 · 2026-12-08 · <b>줄을 누르려다 숫자 칸이 눌려 숫자판이 뜨던 것 막음</b>(시간을 손으로 고칠 때만 연필 단추를 누릅니다) · <b>타이밍 맞추는 동안 폰 화면이 안 꺼지게</b> · 갤럭시에서 가로·세로 표시가 빈 네모로 나오던 것 수정<br>v2.10.0 · 2026-12-08 · <b>사진·음원 임시 담아 두기</b>(만든 뒤 고칠 것이 생겨도 사진·음원을 다시 고를 필요 없음 · 한 벌만 담겨 용량이 쌓이지 않음 · 파일은 기기 밖으로 안 나감)<br>v2.9.7 · 2026-12-08 · <b>화면 비율을 고르는 자리를 아래 6번 칸 하나로 모음</b>(5번 옵션에는 지금이 가로인지 세로인지만 보입니다 — 두 군데서 고르다 어긋나던 것)<br>v2.9.6 · 2026-12-08 · <b>닉네임 기본값을 「에브리바디」로</b><br>v2.9.5 · 2026-12-08 · <b>제목·채널·닉네임의 네모 상자를 없앰</b>(글씨만 나옵니다 · 가사 자막과 같은 검은 외곽선으로 배경 위에서도 읽힘 · 예전처럼 상자를 쓰시려면 「제목·닉네임·채널에 네모 상자 넣기」를 체크하십시오)<br>v2.9.4 · 2026-12-08 · <b>영문 가사 칸을 기본으로 접음</b>(필요하면 눌러서 펼침 · 이미 넣어 둔 영문이 있으면 저절로 펼쳐짐)<br>v2.9.3 · 2026-11-21 · <b>「만드는 중에는 새로고침(F5)을 누르지 마십시오」 빨간 안내 추가</b>(넣어 둔 사진·음악·가사가 사라집니다 · 가사를 바꾸려면 글 파일을 끌어다 놓으십시오)<br>v2.9.2 · 2026-10-23 · <b>「전주」「간주」가 자막에 찍히던 것 수정</b>(괄호 없어도 인식) · 영문 가사 붙여넣기 버튼 · 보관 이름이 「전주」로 되던 것 수정 · 타이밍 안내 문구 · <b>「시간이 틀렸을 때 고치는 법」 접는 안내</b> · <b>가사 줄 수를 넣는 순간 보여 줌</b> · 「후렴」 「1절」 「intro」 「chorus」도 자막에 안 뜨게 · <b>**굵게** 별표가 자막에 찍히던 것 수정</b> · <b>받은 영상을 이름으로 찾는 법 안내</b> · 안드로이드에서 사진·음원 고르는 법(길게 누르기) · 검색·카톡 공유용 설명 꼬리표 추가 · <b>영문 줄이 밀리던 것 수정</b>(``` 같은 잡줄 자동 제외 · 줄 수 맞춤 표시)<br>v2.9.1 · 2026-10-23 · 버튼 이름을 「가사 붙여넣기 / 카톡·메모로 복사」로 — 어디서 와서 어디로 가는지 보이게<br>v2.9.0 · 2026-10-23 · <b>가사 보관함</b>(곡 이름으로 담아 두면 가사와 타이밍이 같이 돌아옵니다) · <b>📋 복사</b> 버튼 · 자동저장 안내 문구<br>v2.8.4 · 2026-10-23 · 펼친 단계 맨 아래에 「▲ 이 단계 접기」 버튼 추가 (끝까지 내려간 자리에서 바로 접힘)<br>v2.8.3 · 2026-10-23 · 단계 안내문을 한 줄로 · 4단계 제목을 짧게 · 화살표를 수정 이력과 같은 방식(▶ ▼)으로 통일<br>v2.8.2 · 2026-10-23 · 수정 이력을 접었다 펴는 방식으로 (화면이 길어지지 않게)<br>v2.8.1 · 2026-10-22 · 줄을 누르면 재생이 처음으로 되돌아가던 것 수정 · 폰에서 가사를 아래 한 줄로 내리고 「▶ 이동」을 오른쪽 끝으로<br>v2.8.0 · 2026-10-22 · 폰에서 줄 목록을 눌러도 시간이 안 찍히던 것 수정 · 사진을 여러 번 나눠 고를 수 있게 함 · 「대기 중」에 안내 문구 붙임<br>v2.7.1 · 2026-10-19 · 2·3단계를 누르면 화면이 지나치던 것 수정<br>v2.7.0 · 2026-10-19 · 6단계를 접었다 펴는 방식으로 — 화면 길이 70% 줄임<br>v2.6.0 · 2026-08-20 · 갤럭시 파일 선택 문제 해결 (형식 제한 없앰)<br>v2.5.4 · 2026-08-19 · 채널 표시 · 가로/세로 선택 · 글꼴 멈춤 수정 · 문구 정리<br>v2.2.0 · 2026-08-18 · 이름 변경 · 가사 칸 맨 위로 · 인앱 브라우저 안내<br>v2.0.1 · 2026-08-15 · 자막 잘림 수정</span>
+      <span id="appVersion" style="opacity:0.7; display:inline-block; text-align:left; margin-top:8px; line-height:1.9;">v2.16.0 · 2026-12-17 · <b>⚡ 반자동 — 덩어리마다 한 번씩</b>(처음 만든 가사영상의 손 타이밍과 맞대 재 봤습니다 — 두 점만 찍는 방식은 최대 오차 <b>7.3초</b>였습니다. 자막 한 줄이 평균 7.9초이니 한 줄이 통째로 밀립니다. 간주가 길어서 그렇습니다)<br>&nbsp;&nbsp;&nbsp;&nbsp;→ 이제 <b>1절 첫 줄 · 2절 첫 줄 · 마지막 줄</b>처럼 덩어리가 바뀌는 줄의 ⏺ 만 누르면 됩니다. <b>세 번 찍어 최대 오차 0.79초</b>(같은 곡 실측)<br>v2.14.1 · 2026-12-16 · <b>아이폰에서 「곡 길이를 못 읽었습니다」가 뜨던 것 수정</b>(재생기로 못 재면 음원 파일을 직접 뜯어서 잽니다 — 이제 아이폰에서도 ⚡반자동이 돕니다)<br>v2.14.0 · 2026-12-16 · <b>아이폰에서 영상에 소리가 안 들어가던 것 — 고쳐 봄</b>(단추를 누른 그 순간에 소리 장치를 깨우고, 만들기가 그 상자를 그대로 씁니다 · 아이폰에는 「소리가 나는지 들어 보십시오」 안내도 띄웁니다)<br>v2.13.2 · 2026-12-16 · <b>claude.ai 시험 링크에서도 영상을 받을 수 있게</b>(그 쪽은 안전 상자라 내려받기 단추가 아무 일도 안 하던 것 — 깃허브·PC 는 전과 같습니다)<br>v2.13.1 · 2026-12-16 · <b>「파일이 안 보입니까?」 안내를 접지 않음</b>(설명을 다 접으면서 이것까지 숨겨져, 정작 막혔을 때 못 보던 것 — 12-16 아이폰 시험)<br>v2.13.0 · 2026-12-15 · <b>「영상 만들기」 화면을 제일 위로</b>(들어오면 무엇이 나오는 도구인지 바로 보입니다 · 재료가 없으면 어느 단추를 눌러도 1단계로 내려갑니다)<br>v2.12.1 · 2026-12-15 · <b>「영상 만들기」와 미리보기 칸을 하나로 합침</b>(따로 떨어진 두 상자였습니다 · 만들기 → 진행 → 받기가 한 칸에서 보입니다)<br>v2.12.0 · 2026-12-15 · <b>⚡ 반자동 완성</b>(가사 줄 수로 곡 길이를 고르게 나눠 타이밍을 저절로 채웁니다 · 맞추기를 건너뛰고 바로 영상을 볼 수 있습니다 · 어긋나면 4단계에서 고치십시오)<br>v2.11.0 · 2026-12-15 · <b>화면을 단순하게</b>(단계마다 길던 설명을 전부 접고 <b>❓ 도움말</b> 한 곳에 모았습니다 · 예전처럼 보시려면 「설명 접기/보이기」를 누르십시오)<br>v2.10.1 · 2026-12-08 · <b>줄을 누르려다 숫자 칸이 눌려 숫자판이 뜨던 것 막음</b>(시간을 손으로 고칠 때만 연필 단추를 누릅니다) · <b>타이밍 맞추는 동안 폰 화면이 안 꺼지게</b> · 갤럭시에서 가로·세로 표시가 빈 네모로 나오던 것 수정<br>v2.10.0 · 2026-12-08 · <b>사진·음원 임시 담아 두기</b>(만든 뒤 고칠 것이 생겨도 사진·음원을 다시 고를 필요 없음 · 한 벌만 담겨 용량이 쌓이지 않음 · 파일은 기기 밖으로 안 나감)<br>v2.9.7 · 2026-12-08 · <b>화면 비율을 고르는 자리를 아래 6번 칸 하나로 모음</b>(5번 옵션에는 지금이 가로인지 세로인지만 보입니다 — 두 군데서 고르다 어긋나던 것)<br>v2.9.6 · 2026-12-08 · <b>닉네임 기본값을 「에브리바디」로</b><br>v2.9.5 · 2026-12-08 · <b>제목·채널·닉네임의 네모 상자를 없앰</b>(글씨만 나옵니다 · 가사 자막과 같은 검은 외곽선으로 배경 위에서도 읽힘 · 예전처럼 상자를 쓰시려면 「제목·닉네임·채널에 네모 상자 넣기」를 체크하십시오)<br>v2.9.4 · 2026-12-08 · <b>영문 가사 칸을 기본으로 접음</b>(필요하면 눌러서 펼침 · 이미 넣어 둔 영문이 있으면 저절로 펼쳐짐)<br>v2.9.3 · 2026-11-21 · <b>「만드는 중에는 새로고침(F5)을 누르지 마십시오」 빨간 안내 추가</b>(넣어 둔 사진·음악·가사가 사라집니다 · 가사를 바꾸려면 글 파일을 끌어다 놓으십시오)<br>v2.9.2 · 2026-10-23 · <b>「전주」「간주」가 자막에 찍히던 것 수정</b>(괄호 없어도 인식) · 영문 가사 붙여넣기 버튼 · 보관 이름이 「전주」로 되던 것 수정 · 타이밍 안내 문구 · <b>「시간이 틀렸을 때 고치는 법」 접는 안내</b> · <b>가사 줄 수를 넣는 순간 보여 줌</b> · 「후렴」 「1절」 「intro」 「chorus」도 자막에 안 뜨게 · <b>**굵게** 별표가 자막에 찍히던 것 수정</b> · <b>받은 영상을 이름으로 찾는 법 안내</b> · 안드로이드에서 사진·음원 고르는 법(길게 누르기) · 검색·카톡 공유용 설명 꼬리표 추가 · <b>영문 줄이 밀리던 것 수정</b>(``` 같은 잡줄 자동 제외 · 줄 수 맞춤 표시)<br>v2.9.1 · 2026-10-23 · 버튼 이름을 「가사 붙여넣기 / 카톡·메모로 복사」로 — 어디서 와서 어디로 가는지 보이게<br>v2.9.0 · 2026-10-23 · <b>가사 보관함</b>(곡 이름으로 담아 두면 가사와 타이밍이 같이 돌아옵니다) · <b>📋 복사</b> 버튼 · 자동저장 안내 문구<br>v2.8.4 · 2026-10-23 · 펼친 단계 맨 아래에 「▲ 이 단계 접기」 버튼 추가 (끝까지 내려간 자리에서 바로 접힘)<br>v2.8.3 · 2026-10-23 · 단계 안내문을 한 줄로 · 4단계 제목을 짧게 · 화살표를 수정 이력과 같은 방식(▶ ▼)으로 통일<br>v2.8.2 · 2026-10-23 · 수정 이력을 접었다 펴는 방식으로 (화면이 길어지지 않게)<br>v2.8.1 · 2026-10-22 · 줄을 누르면 재생이 처음으로 되돌아가던 것 수정 · 폰에서 가사를 아래 한 줄로 내리고 「▶ 이동」을 오른쪽 끝으로<br>v2.8.0 · 2026-10-22 · 폰에서 줄 목록을 눌러도 시간이 안 찍히던 것 수정 · 사진을 여러 번 나눠 고를 수 있게 함 · 「대기 중」에 안내 문구 붙임<br>v2.7.1 · 2026-10-19 · 2·3단계를 누르면 화면이 지나치던 것 수정<br>v2.7.0 · 2026-10-19 · 6단계를 접었다 펴는 방식으로 — 화면 길이 70% 줄임<br>v2.6.0 · 2026-08-20 · 갤럭시 파일 선택 문제 해결 (형식 제한 없앰)<br>v2.5.4 · 2026-08-19 · 채널 표시 · 가로/세로 선택 · 글꼴 멈춤 수정 · 문구 정리<br>v2.2.0 · 2026-08-18 · 이름 변경 · 가사 칸 맨 위로 · 인앱 브라우저 안내<br>v2.0.1 · 2026-08-15 · 자막 잘림 수정</span>
     </details>
   </div>
 </div>
@@ -878,7 +926,7 @@ const ctx = canvas.getContext('2d');
 const progressBar = document.getElementById('progressBar');
 const statusText = document.getElementById('statusText');
 // v2.8.0 — 「대기 중」과 경고 문구가 따로 떨어져 있어 읽히지 않았다. 한 줄로 붙인다.
-const IDLE_TEXT = '대기 중 · 영상을 만드는 동안 이 화면을 그대로 켜 두세요';
+const IDLE_TEXT = '대기 중 — 만드는 동안 화면을 켜 두십시오';
 const downloadArea = document.getElementById('downloadArea');
 const detectedFormat = document.getElementById('detectedFormat');
 const formatNotice = document.getElementById('formatNotice');
@@ -3183,7 +3231,11 @@ async function runRender({ maxSeconds, isTest, mobileMode }) {
     }
   }
 
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  // 2026-12-16 : 아이폰은 「단추를 누른 그 순간」에 깨운 소리 상자만 씁니다.
+  //   준비(글꼴·음원·사진)가 끝난 뒤 깨우면 늦어서, 소리가 통째로 안 들어갔습니다.
+  const audioCtx = (window.__preAC && window.__preAC.state !== 'closed')
+    ? window.__preAC
+    : new (window.AudioContext || window.webkitAudioContext)();
   const source = audioCtx.createMediaElementSource(audioEl);
   const dest = audioCtx.createMediaStreamDestination();
   source.connect(dest);
@@ -3456,6 +3508,7 @@ async function runRender({ maxSeconds, isTest, mobileMode }) {
     testBtn.disabled = false;
     renderControls.style.display = 'none';
     if (audioCtx.state !== 'closed') audioCtx.close();
+    if (window.__preAC === audioCtx) window.__preAC = null;
     canvasStream.getTracks().forEach(t => t.stop());
     dest.stream.getTracks().forEach(t => t.stop());
     currentRender = null;
@@ -3525,6 +3578,7 @@ async function runRender({ maxSeconds, isTest, mobileMode }) {
     if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     try { if (recorder.state !== 'inactive') recorder.stop(); } catch (e2) {}
     try { if (audioCtx.state !== 'closed') await audioCtx.close(); } catch (e2) {}
+    if (window.__preAC === audioCtx) window.__preAC = null;
     currentRender = null;
     renderControls.style.display = 'none';
     startBtnPC.disabled = false; startBtnMobile.disabled = false;
@@ -4015,6 +4069,518 @@ stopEarlyBtn.addEventListener('click', () => currentRender && currentRender.stop
   });
 
   refresh();
+})();
+</script>
+\n
+<script>
+/* 2026-12-15 — 화면을 단순하게.
+   · 처음에는 설명을 전부 접는다 (간단 모드)
+   · 접힌 설명은 ❓ 도움말 안에 단계별로 모아 둔다
+   · 「설명 보이기」를 누르면 예전처럼 다 보인다  */
+(function leanSetup(){
+  try{
+    document.body.classList.add('lean');
+    var panel = document.getElementById('helpPanel');
+    var helpBtn = document.getElementById('helpBtn');
+    var leanBtn = document.getElementById('leanBtn');
+    if(!panel || !helpBtn || !leanBtn) return;
+
+    function buildHelp(){
+      panel.innerHTML = '<div style="font-weight:800;color:#0a6b45;margin-bottom:8px;">'
+        + '❓ 도움말 — 설명을 여기에 모았습니다</div>';
+      var more = [].slice.call(document.querySelectorAll('.warnmore'));
+      if(more.length){
+        var h0 = document.createElement('h3'); h0.textContent = '꼭 알아 두실 것'; panel.appendChild(h0);
+        more.forEach(function(m){
+          var d = document.createElement('div');
+          d.innerHTML = m.innerHTML; d.style.display='block'; d.style.lineHeight='1.8';
+          panel.appendChild(d);
+        });
+      }
+      var cards = [].slice.call(document.querySelectorAll('.card'));
+      cards.forEach(function(card){
+        var h = card.querySelector('h2');
+        if(!h) return;
+        var name = h.textContent.replace(/\s+/g,' ').trim();
+        var bits = [].slice.call(card.querySelectorAll('.hint, details'))
+          .filter(function(e){ return e.id !== 'enBox' && !e.closest('#enBox'); });
+        if(!bits.length) return;
+        var h3 = document.createElement('h3'); h3.textContent = name; panel.appendChild(h3);
+        bits.forEach(function(b){
+          var c = b.cloneNode(true);
+          c.removeAttribute('id');
+          c.style.display = 'block';
+          if(c.tagName === 'DETAILS') c.open = true;
+          panel.appendChild(c);
+        });
+      });
+      if(panel.children.length <= 1){
+        panel.innerHTML += '<div>설명이 없습니다.</div>';
+      }
+    }
+
+    helpBtn.addEventListener('click', function(){
+      if(panel.style.display === 'block'){ panel.style.display = 'none'; helpBtn.classList.remove('on'); return; }
+      if(panel.children.length <= 1) buildHelp();
+      panel.style.display = 'block';
+      helpBtn.classList.add('on');
+      panel.scrollIntoView({block:'start', behavior:'smooth'});
+    });
+
+    leanBtn.addEventListener('click', function(){
+      var lean = document.body.classList.toggle('lean');
+      leanBtn.textContent = lean ? '설명 보이기' : '설명 접기';
+      leanBtn.classList.toggle('on', !lean);
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+/* 2026-12-17 — 반자동 「덩어리마다 한 번씩」
+   12-15 판 : 곡 길이 ÷ 줄 수.  전주가 길면 전부 밀림 → 버림
+   12-17 아침 : 두 점(첫 줄·마지막 줄).  처음 만든 애니 로리의 손 타이밍과 맞대 보니
+                최대 오차 7.27초 — 자막 한 줄이 평균 7.9초이니 한 줄 통째로 밀린다.  버림
+   12-17 지금 : 덩어리가 바뀌는 줄만 찍고 그 사이를 나눈다.  애니 로리 실측 최대 0.79초 */
+(function autoFillSetup(){
+  try{
+    var btn = document.getElementById('autoBtn');
+    var msg = document.getElementById('autoMsg');
+    var playBtn = document.getElementById('autoPlay');
+    var back5   = document.getElementById('autoBack5');
+    var clockEl = document.getElementById('autoClock');
+    var listEl  = document.getElementById('autoList');
+    var cntEl   = document.getElementById('autoCount');
+    var resetEl = document.getElementById('autoReset');
+    if(!btn || !msg || !listEl) return;
+
+    var picks = {};   /* 줄번호 → 초.  찍은 점만 들어간다 */
+
+    function fmt(t){
+      t = Math.max(0, t||0);
+      var m = Math.floor(t/60), s = t - m*60;
+      return m + ':' + (s<10?'0':'') + s.toFixed(1);
+    }
+    function haveAudio(){
+      return (typeof audioInput !== 'undefined') && audioInput.files && audioInput.files[0];
+    }
+    function tick(){
+      var a = (typeof easyAudio !== 'undefined') ? easyAudio : null;
+      if(a && clockEl) clockEl.textContent = fmt(a.currentTime);
+      if(playBtn) playBtn.textContent = (a && !a.paused) ? '\u23f8 멈추기' : '\u25b6 노래 틀기';
+    }
+    setInterval(tick, 100);
+
+    if(playBtn) playBtn.addEventListener('click', function(){
+      if(!haveAudio()){ msg.innerHTML = '\u26a0\ufe0f 먼저 <b>1번 칸</b>에서 음원을 고르십시오.'; return; }
+      var a = ensureEasyAudio(); if(!a) return;
+      if(a.paused){ a.play().catch(function(){}); } else { a.pause(); }
+      tick();
+    });
+    if(back5) back5.addEventListener('click', function(){
+      var a = (typeof easyAudio !== 'undefined') ? easyAudio : null;
+      if(a) a.currentTime = Math.max(0, a.currentTime - 5);
+      tick();
+    });
+    /* ---- 가사 줄 목록 그리기 ---- */
+    function curLines(){
+      try{
+        return splitLyricsLines(lyricsInput.value);
+      }catch(e){ return []; }
+    }
+    function drawList(){
+      var lines = curLines();
+      if(!lines.length){
+        listEl.innerHTML = '<div style="padding:14px; color:#7a8794; font-size:14px;">위 칸에 가사를 먼저 넣으십시오.</div>';
+        if(cntEl) cntEl.textContent = '찍은 점 0개';
+        return;
+      }
+      var h = '';
+      for(var i=0;i<lines.length;i++){
+        var t = picks[i];
+        var on = (t != null);
+        var must = isInterludeMarker(lines[i]);   /* 전주·간주·후주 — 꼭 찍어야 하는 줄 */
+        h += '<div style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-bottom:1px solid #eef3f0; '
+           + (on ? 'background:#e8f6ee;' : (must ? 'background:#fff6e0;' : '')) + '">'
+           + '<button type="button" data-i="' + i + '" class="autoPick" style="flex:0 0 auto; width:46px; padding:9px 0; font-size:16px; border-radius:7px; border:none; font-weight:800; '
+           + (on?'background:#0f9d63;color:#fff;':'background:#dde7e1;color:#33485c;') + '">\u23fa</button>'
+           + '<span style="flex:0 0 auto; width:46px; font-size:13px; font-weight:800; color:' + (on?'#0a6b45':'#aab6bf') + ';">'
+           + (on ? t.toFixed(1) : '\u2014') + '</span>'
+           + '<span style="flex:1 1 auto; font-size:14px; color:#33485c; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">'
+           + (i+1) + '. ' + lines[i].replace(/[<>&]/g,'')
+           + (must && !on ? ' <b style="color:#b9770e;">\u2190 이 줄 꼭</b>' : '') + '</span>'
+           + '</div>';
+      }
+      listEl.innerHTML = h;
+      if(cntEl) cntEl.textContent = '찍은 점 ' + Object.keys(picks).length + '개';
+    }
+    listEl.addEventListener('click', function(ev){
+      var b = ev.target.closest ? ev.target.closest('.autoPick') : null;
+      if(!b) return;
+      var i = parseInt(b.getAttribute('data-i'), 10);
+      var a = (typeof easyAudio !== 'undefined') ? easyAudio : null;
+      if(!a){ msg.innerHTML = '\u26a0\ufe0f 먼저 <b>\u25b6 노래 틀기</b>를 누르십시오.'; return; }
+      if(picks[i] != null){ delete picks[i]; msg.innerHTML = (i+1) + '번 줄 \u2014 지웠습니다.'; }
+      else { picks[i] = Math.round(a.currentTime * 10) / 10; msg.innerHTML = '\u23fa ' + (i+1) + '번 줄 = <b>' + picks[i].toFixed(1) + '초</b>'; }
+      drawList();
+    });
+    if(resetEl) resetEl.addEventListener('click', function(){ picks = {}; drawList(); msg.textContent = ''; });
+    try{ lyricsInput.addEventListener('input', function(){ picks = {}; drawList(); }); }catch(e){}
+    setTimeout(drawList, 600);
+
+    function waitDuration(ms){
+      return new Promise(function(res){
+        var t0 = Date.now();
+        (function tick(){
+          if (typeof easyDuration === 'number' && easyDuration > 0) return res(easyDuration);
+          if (Date.now() - t0 > ms) return res(0);
+          setTimeout(tick, 120);
+        })();
+      });
+    }
+
+    btn.addEventListener('click', async function(){
+      if(typeof audioInput === 'undefined' || !audioInput.files[0]){
+        msg.innerHTML = '\u26a0\ufe0f 먼저 <b>1번 칸</b>에서 음원을 고르십시오.'; return;
+      }
+      if(!lyricsInput.value.trim()){
+        msg.innerHTML = '\u26a0\ufe0f 가사를 먼저 넣어 주십시오.'; return;
+      }
+      msg.textContent = '곡 길이를 재는 중…';
+      ensureEasyAudio();
+      var dur = await waitDuration(4000);
+      if(!dur){
+        /* 2026-12-16 : 아이폰은 오디오 재생기가 안 돌아 길이를 못 읽는다 (친구 실측).
+           그래서 음원 파일을 직접 뜯어 길이를 잰다.  조금 느리지만 확실하다. */
+        msg.textContent = '곡 길이를 직접 재는 중… (조금 걸립니다)';
+        try{
+          var f = audioInput.files[0];
+          var ab = await f.arrayBuffer();
+          var C = window.AudioContext || window.webkitAudioContext;
+          var ac2 = new C();
+          var decoded = await new Promise(function(res, rej){
+            var r = ac2.decodeAudioData(ab, res, rej);
+            if (r && r.then) r.then(res, rej);
+          });
+          dur = decoded.duration || 0;
+          try{ ac2.close(); }catch(e){}
+        }catch(e){ dur = 0; }
+      }
+      if(!dur){
+        msg.innerHTML = '\u26a0\ufe0f 곡 길이를 못 읽었습니다. 다른 음원 파일로 해 보십시오.'; return;
+      }
+      syncLyricsLines();
+      var n = tapLines.length;
+      if(!n){ msg.innerHTML = '\u26a0\ufe0f 가사 줄을 못 읽었습니다.'; return; }
+
+      /* 찍은 점을 줄번호 순으로 모은다 */
+      var keys = Object.keys(picks).map(Number).filter(function(i){ return i < n; }).sort(function(a,b){return a-b;});
+      if(keys.length < 2){
+        msg.innerHTML = '\u26a0\ufe0f 점이 <b>' + keys.length + '개</b>뿐입니다. \u25b6 노래를 틀고 '
+          + '<b>1절 첫 줄 · 2절 첫 줄 · 마지막 줄</b>의 \u23fa 를 눌러 주십시오 (적어도 2개).';
+        return;
+      }
+      /* 거꾸로 찍힌 곳이 있는지 */
+      for(var k=1;k<keys.length;k++){
+        if(picks[keys[k]] <= picks[keys[k-1]]){
+          msg.innerHTML = '\u26a0\ufe0f <b>' + (keys[k]+1) + '번 줄</b>(' + picks[keys[k]].toFixed(1) + '초)이 '
+            + '<b>' + (keys[k-1]+1) + '번 줄</b>(' + picks[keys[k-1]].toFixed(1) + '초)보다 앞섭니다. 다시 찍어 주십시오.';
+          return;
+        }
+      }
+
+      var out = new Array(n).fill(null);
+      keys.forEach(function(i){ out[i] = picks[i]; });
+      /* 찍은 점 사이를 고르게 나눈다 */
+      for(var k=0;k<keys.length-1;k++){
+        var a0 = keys[k], b0 = keys[k+1];
+        var s = (picks[b0] - picks[a0]) / (b0 - a0);
+        for(var i=a0+1;i<b0;i++) out[i] = picks[a0] + s * (i - a0);
+      }
+      /* 첫 점 앞 : 첫 구간 간격으로 거슬러 올라간다 (0초 밑으로는 안 간다) */
+      var head = (keys.length>1) ? (picks[keys[1]] - picks[keys[0]]) / (keys[1] - keys[0]) : 3;
+      for(var i=keys[0]-1;i>=0;i--) out[i] = Math.max(0, out[i+1] - head);
+      /* 마지막 점 뒤 : 마지막 구간 간격으로 이어 간다 (곡 끝을 안 넘는다) */
+      var tail = (keys.length>1) ? (picks[keys[keys.length-1]] - picks[keys[keys.length-2]]) / (keys[keys.length-1] - keys[keys.length-2]) : 3;
+      for(var i=keys[keys.length-1]+1;i<n;i++) out[i] = Math.min(dur - 0.1, out[i-1] + tail);
+
+      tapKnownTimings = out.map(function(t){ return Math.round(t * 100) / 100; });
+      rebuildLrcFromKnown();
+      if(typeof renderTimeline === 'function') renderTimeline();
+
+      var blocks = keys.length - 1;
+      var warn = '';
+      /* 안 찍힌 전주·간주 줄이 점 사이에 끼어 있으면 그 덩어리는 크게 밀린다 (12-17 실측) */
+      var missed = [];
+      for(var i=keys[0]+1;i<keys[keys.length-1];i++){
+        if(picks[i] == null && isInterludeMarker(tapLines[i])) missed.push(i+1);
+      }
+      if(missed.length){
+        warn = '<br><span style="color:#c0392b;font-weight:700;">\u26a0\ufe0f ' + missed.join('\u00b7') + '번 줄(전주\u00b7간주)을 안 찍으셨습니다 \u2014 그 둘레가 몇 초씩 밀립니다. 그 줄의 \u23fa 도 눌러 주십시오.</span>';
+      } else if(keys.length === 2){
+        warn = '<br><span style="color:#c0392b;font-weight:700;">점이 2개뿐입니다 \u2014 덩어리마다 하나씩 더 찍으면 훨씬 맞습니다.</span>';
+      }
+      msg.innerHTML = '\u2705 찍으신 점 <b>' + keys.length + '개</b>로 <b>' + blocks + '덩어리</b>를 채웠습니다 ('
+        + n + '줄 · 곡 ' + Math.round(dur) + '초)' + warn + '<br>'
+        + '<span style="font-weight:400;font-size:13px;">6단계에서 만들어 보고, 어긋난 줄만 4단계에서 고치십시오.</span>';
+
+      var card = [].slice.call(document.querySelectorAll('.card')).filter(function(c){
+        var h = c.querySelector('h2'); return h && /영상 만들기/.test(h.textContent);
+      })[0];
+      if(card){
+        var body = card.querySelector('.sec-body');
+        if(body && body.classList.contains('sec-shut')){
+          var h2 = card.querySelector('h2.sec-head'); if(h2) h2.click();
+        }
+        setTimeout(function(){ card.scrollIntoView({block:'start', behavior:'smooth'}); }, 400);
+      }
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+/* 2026-12-15 — 6단계와 미리보기 칸을 합친다.
+   전에는 「영상 만들기」 칸과 「대기 중 …」 미리보기 칸이 따로 떨어진 두 상자였다.
+   하나로 붙여서 만들기 → 진행 → 받기가 한 칸 안에서 보이게 한다. */
+(function mergePreviewIntoStep6(){
+  function go(){
+    try{
+      var pv = document.querySelector('.preview-card');
+      if(!pv || pv.dataset.merged) return;
+      var card = [].slice.call(document.querySelectorAll('.card')).filter(function(c){
+        var h = c.querySelector('h2'); return h && /영상 만들기/.test(h.textContent);
+      })[0];
+      if(!card) return;
+      var body = card.querySelector('.sec-body') || card;
+      var closeBtn = body.querySelector('.sec-close');
+      if(closeBtn) body.insertBefore(pv, closeBtn);
+      else body.appendChild(pv);
+      pv.dataset.merged = '1';
+      pv.style.marginTop = '14px';
+      pv.style.borderTop = '1px solid #e2e8ee';
+      pv.style.paddingTop = '12px';
+    }catch(e){}
+  }
+  if(document.readyState === 'complete') setTimeout(go, 500);
+  else window.addEventListener('load', function(){ setTimeout(go, 500); });
+  setTimeout(go, 1500);
+})();
+</script>
+<script>
+/* 2026-12-15 — 「만들기 화면」을 제일 위로.
+   들어오자마자 「여기서 영상이 나온다」가 보이게 한다 (친구 지시).
+   재료가 아직 없으면 어느 단추를 눌러도 1단계로 내려 보낸다. */
+(function makeFirst(){
+  function card6(){
+    return [].slice.call(document.querySelectorAll('.card')).filter(function(c){
+      var h = c.querySelector('h2'); return h && /영상 만들기/.test(h.textContent);
+    })[0];
+  }
+  function go(){
+    try{
+      var c = card6();
+      if(!c) return;
+      /* 자리 잡기 — 언제 불려도 맨 위로 올린다 (다른 스크립트가 순서를 바꿔도 지지 않게) */
+      var hp = document.getElementById('helpPanel');
+      if(hp && c.previousElementSibling !== hp){
+        hp.parentNode.insertBefore(c, hp.nextSibling);
+      }
+      if(c.dataset.moved) return;
+      c.dataset.moved = '1';
+
+      /* 번호를 빼고 이름을 바꾼다 — 1~5 가 뒤따르므로 「6」이 맨 앞에 오면 어색하다 */
+      var h = c.querySelector('h2');
+      if(h){
+        var num = h.querySelector('.step-num');
+        if(num) num.textContent = '🎬';
+        var arrow = h.querySelector('.sec-arrow');
+        h.childNodes.forEach && 0;
+        [].slice.call(h.childNodes).forEach(function(n){
+          if(n.nodeType === 3 && /영상 만들기/.test(n.nodeValue)){
+            n.nodeValue = '영상 만들기 ';
+          }
+        });
+        if(!h.querySelector('.mf-sub')){
+          var sp = document.createElement('span');
+          sp.className = 'mf-sub';
+          sp.style.cssText = 'font-weight:400;font-size:13px;color:#666;margin-left:6px;';
+          sp.textContent = '재료를 넣으면 여기서 나옵니다';
+          if(arrow) h.insertBefore(sp, arrow); else h.appendChild(sp);
+        }
+      }
+      /* 처음부터 펼쳐 둔다 */
+      var body = c.querySelector('.sec-body');
+      if(body && body.classList.contains('sec-shut') && h) h.click();
+
+      /* 재료가 없으면 1단계로 보낸다 */
+      var msg = document.getElementById('statusText');
+      function missing(){
+        var out = [];
+        try{ if(!audioInput.files[0]) out.push('음원'); }catch(e){ out.push('음원'); }
+        try{ if(!pickedImages.length) out.push('사진'); }catch(e){ out.push('사진'); }
+        try{ if(!lyricsInput.value.trim()) out.push('가사'); }catch(e){ out.push('가사'); }
+        return out;
+      }
+      ['startBtnPC','startBtnMobile','testBtn'].forEach(function(id){
+        var b = document.getElementById(id);
+        if(!b) return;
+        b.addEventListener('click', function(ev){
+          var m = missing();
+          if(!m.length) return;              /* 재료가 다 있으면 그대로 진행 */
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          if(msg) msg.innerHTML = '아직 ' + m.join(' · ') + ' 이(가) 없습니다 — 아래 <b>1단계</b>부터 채워 주십시오.';
+          var first = [].slice.call(document.querySelectorAll('.card')).filter(function(x){
+            return x !== c && x.querySelector('h2.sec-head');
+          })[0];
+          if(first){
+            var fb = first.querySelector('.sec-body');
+            var fh = first.querySelector('h2.sec-head');
+            if(fb && fb.classList.contains('sec-shut') && fh) fh.click();
+            setTimeout(function(){ first.scrollIntoView({block:'start', behavior:'smooth'}); }, 350);
+          }
+        }, true);
+      });
+    }catch(e){}
+  }
+  if(document.readyState === 'complete') setTimeout(go, 700);
+  else window.addEventListener('load', function(){ setTimeout(go, 700); });
+  [1200, 1800, 3000].forEach(function(t){ setTimeout(go, t); });
+})();
+</script>
+<script>
+/* 2026-12-16 — 「파일이 안 보이나요?」 는 접지 않는다.
+   v2.11.0 에서 설명을 전부 접으면서 이것까지 도움말 안으로 들어갔다.
+   정작 막혔을 때 안 보여서 못 썼다 (12-16 친구 아이폰 시험). */
+(function keepFileTip(){
+  function add(inputId, text){
+    var inp = document.getElementById(inputId);
+    if(!inp || inp.dataset.tipped) return;
+    inp.dataset.tipped = '1';
+    var d = document.createElement('div');
+    d.className = 'filetip';
+    d.style.cssText = 'margin-top:8px;font-size:14px;line-height:1.7;color:#8a4b00;'
+      + 'background:#fff8e6;border:1px solid #f0d79b;border-radius:8px;padding:9px 11px;';
+    d.innerHTML = text + ' <button type="button" class="tipHelp" style="margin-left:4px;padding:5px 10px;'
+      + 'border:1px solid #d9b46a;border-radius:7px;background:#fff;color:#8a4b00;font-weight:700;cursor:pointer;">자세히</button>';
+    inp.parentNode.insertBefore(d, inp.nextSibling);
+    d.querySelector('.tipHelp').addEventListener('click', function(){
+      var hb = document.getElementById('helpBtn');
+      if(hb) hb.click();
+    });
+  }
+  function go(){
+    try{
+      add('audioInput', '📂 <b>파일이 목록에 안 보입니까?</b> 아이폰은 「위치」에서 구글 드라이브를 켜야 보입니다.');
+      add('imagesInput', '📂 <b>사진이 안 보입니까?</b> 안드로이드는 사진을 <b>길게 눌러</b> 여러 장을 고릅니다.');
+    }catch(e){}
+  }
+  if(document.readyState === 'complete') setTimeout(go, 600);
+  else window.addEventListener('load', function(){ setTimeout(go, 600); });
+  setTimeout(go, 1600);
+})();
+</script>
+<script>
+/* 2026-12-16 — claude.ai 링크에서도 영상을 받을 수 있게.
+   그 쪽은 안전 상자라서 보통 내려받기 링크가 아무 일도 안 한다 (12-16 아이폰 시험).
+   내려받기 기능이 있으면 그걸로 저장하고, 없으면(깃허브 등) 평소대로 둔다. */
+(function saveThroughHost(){
+  var dl = null;
+  try{
+    if (window.claude && typeof window.claude.use === 'function'){
+      window.claude.use('downloads').then(function(d){ dl = d || null; }).catch(function(){});
+    }
+  }catch(e){}
+
+  function note(t, color){
+    var area = document.getElementById('downloadArea');
+    if(!area) return;
+    var box = area.querySelector('.hostsave');
+    if(!box){
+      box = document.createElement('div');
+      box.className = 'hostsave';
+      box.style.cssText = 'margin-top:10px;font-weight:700;line-height:1.6;';
+      area.appendChild(box);
+    }
+    box.style.color = color || '#0a6b45';
+    box.textContent = t;
+  }
+
+  document.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('a.download-btn') : null;
+    if(!a) return;
+    if(!dl) return;                       /* 깃허브·PC 에서는 손대지 않는다 */
+    ev.preventDefault();
+    var name = a.getAttribute('download') || '가사영상.mp4';
+    var href = a.getAttribute('href');
+    note('영상을 꺼내는 중…');
+    fetch(href).then(function(r){ return r.blob(); }).then(function(b){
+      note('저장할지 물어봅니다 — 「저장」을 눌러 주십시오 (' + Math.round(b.size/1048576*10)/10 + 'MB)');
+      return dl.save({ filename: name, data: b });
+    }).then(function(){
+      note('✅ 저장했습니다 — ' + name);
+    }).catch(function(err){
+      var code = (err && err.code) ? err.code : '';
+      var msg = '저장하지 못했습니다';
+      if(code === 'declined') msg = '저장을 취소하셨습니다. 단추를 다시 누르시면 됩니다';
+      else if(code === 'host_unavailable') msg = '이 앱에서는 파일을 저장할 수 없습니다. 브라우저나 PC에서 열어 주십시오';
+      else if(code === 'rate_limited') msg = '잠시 뒤 다시 눌러 주십시오';
+      else if(code) msg = '저장하지 못했습니다 (' + code + ')';
+      note('⚠️ ' + msg, '#c0392b');
+    });
+  }, false);
+})();
+</script>
+<script>
+/* 2026-12-16 — 아이폰에서 영상에 소리가 하나도 안 들어가던 것.
+   친구 시험 : 만드는 중에도 소리가 안 났다 → 소리 장치가 아예 안 깨어난 것.
+   아이폰은 사람이 단추를 누른 그 순간(기다림이 끼기 전)에 깨워야 한다.
+   깨운 상자를 window.__preAC 에 두고, 만들기가 그것을 그대로 쓴다. */
+(function wakeSoundOnTap(){
+  function wake(){
+    try{
+      var C = window.AudioContext || window.webkitAudioContext;
+      if(!C) return;
+      if(!window.__preAC || window.__preAC.state === 'closed'){ window.__preAC = new C(); }
+      var ac = window.__preAC;
+      if(ac.state === 'suspended'){ try{ ac.resume(); }catch(e){} }
+      /* 아이폰 관례 — 소리 없는 아주 짧은 소리를 한 번 내보내야 잠금이 풀린다 */
+      var b = ac.createBuffer(1, 1, 22050);
+      var src = ac.createBufferSource();
+      src.buffer = b; src.connect(ac.destination); src.start(0);
+    }catch(e){}
+  }
+  function hook(){
+    ['startBtnPC','startBtnMobile','testBtn'].forEach(function(id){
+      var b = document.getElementById(id);
+      if(b && !b.dataset.woke){ b.dataset.woke = '1'; b.addEventListener('click', wake, true); }
+    });
+  }
+  if(document.readyState === 'complete') setTimeout(hook, 500);
+  else window.addEventListener('load', function(){ setTimeout(hook, 500); });
+  [1200, 2200].forEach(function(t){ setTimeout(hook, t); });
+})();
+
+/* 아이폰에서는 아직 소리가 안 들어갈 수 있다고 미리 알린다 (12-16 실측) */
+(function iphoneNotice(){
+  function go(){
+    try{
+      if(!/iPad|iPhone|iPod/.test(navigator.userAgent)) return;
+      if(document.getElementById('iosWarn')) return;
+      var area = document.querySelector('.preview-card');
+      if(!area) return;
+      var d = document.createElement('div');
+      d.id = 'iosWarn';
+      d.style.cssText = 'margin:10px 0;padding:11px 13px;border:2px solid #d93025;border-radius:9px;'
+        + 'background:#fff4f3;color:#a3261c;font-weight:700;line-height:1.7;text-align:left;font-size:14px;';
+      d.innerHTML = '⚠️ <b>아이폰 안내</b><br>아이폰에서 만든 영상에 <b>소리가 안 들어가는 일</b>이 있습니다.'
+        + '<br>만들고 나면 <b>소리가 나는지 꼭 들어 보십시오.</b>'
+        + '<br>소리가 없으면 <b>갤럭시나 PC</b>에서 만들어 주십시오.';
+      area.insertBefore(d, area.firstChild);
+    }catch(e){}
+  }
+  if(document.readyState === 'complete') setTimeout(go, 900);
+  else window.addEventListener('load', function(){ setTimeout(go, 900); });
+  setTimeout(go, 2000);
 })();
 </script>
 </html>
