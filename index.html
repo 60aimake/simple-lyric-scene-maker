@@ -386,6 +386,20 @@
       <input type="file" id="imagesInput" multiple>
       <div style="margin-top:8px;"><button type="button" class="secondary" id="clearImagesBtn">사진 전부 지우기</button></div>
       <div class="filelist" id="imgList">선택된 사진 없음</div>
+
+      <!-- 2026-12-21 : 사진 차례 고르기 (친구 요청) -->
+      <div id="orderBox" style="display:none; border:2px solid #0f9d63; background:#f3fbf7; border-radius:10px; padding:11px 13px; margin-top:10px;">
+        <div style="font-weight:800; color:#0a6b45; font-size:16px; margin-bottom:6px;">🖼 사진 차례</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:9px;">
+          <button type="button" id="imgShuffle" style="padding:10px 14px; font-weight:800; font-size:15px; background:#0f9d63; color:#fff; border:none; border-radius:8px;">🔀 아무렇게나 섞기</button>
+          <button type="button" id="imgRestore" style="padding:10px 14px; font-weight:800; font-size:15px; background:#fff; color:#0a6b45; border:2px solid #0f9d63; border-radius:8px;">↺ 고른 차례로</button>
+          <button type="button" id="imgReverse" style="padding:10px 14px; font-weight:800; font-size:15px; background:#fff; color:#0a6b45; border:2px solid #0f9d63; border-radius:8px;">⇄ 거꾸로</button>
+        </div>
+        <div style="font-size:13px; color:#45505c; margin-bottom:8px; line-height:1.7;">
+          번호 차례대로 영상에 나옵니다. <b>◀ ▶</b> 로 자리를 옮기고 <b>✕</b> 로 뺍니다.
+        </div>
+        <div id="imgThumbs" style="display:flex; flex-wrap:wrap; gap:9px;"></div>
+      </div>
       <div class="hint" style="margin-top:8px;">
         📱 <b>안드로이드</b> — 파일 선택 → <b>「이미지」</b> → 사진을 <b>길게 눌러</b> 고르면 여러 장이 한 번에 선택됩니다.<br>
         한 장씩 골라도 됩니다 — <b>고를 때마다 더해집니다.</b> (아이폰은 라이브러리에서 바로 여러 장)
@@ -769,8 +783,12 @@
         <input type="number" id="fontSize" value="42" min="16" max="100">
       </div>
       <div>
-        <label>전환 효과 (초)</label>
-        <input type="number" id="crossfade" value="1" min="0" max="3" step="0.5">
+        <label>자막 겹침 — 디졸브 (초)</label>
+        <input type="number" id="crossfade" value="1" min="0" max="3" step="0.1">
+        <div class="hint" style="margin-top:4px; font-size:12.5px; line-height:1.6;">
+          다음 가사가 <b>이만큼 먼저</b> 겹쳐 나오면서 앞 가사가 서서히 사라집니다.<br>
+          <b>0</b> = 겹치지 않고 딱 바뀜 · <b>1</b> = 기본 · <b>2~3</b> = 많이 겹침
+        </div>
       </div>
     </div>
     <label style="margin-top:14px;">사진 효과 (여러 개 선택 가능 — 사진 순서대로 번갈아 적용됩니다)</label>
@@ -967,10 +985,10 @@
   <div style="text-align:center; margin-top:28px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:12px;">
     <div><b>가사영상</b>은 무료입니다. 출처 표기를 부탁드립니다.</div>
     <div style="margin-top:6px;"><a href="https://www.youtube.com/@60ai만들기" target="_blank" style="color:#0f9d63; font-weight:800; font-size:14px; text-decoration:underline; white-space:nowrap;">사용법 영상 보기 @60ai만들기</a></div>
-    <div style="opacity:0.8; margin-top:6px;">가사영상 제작기 <b>v2.25.0</b> · 2026-12-20<br>사진 + 음악 + 가사로 자막이 흐르는 영상</div>
+    <div style="opacity:0.8; margin-top:6px;">가사영상 제작기 <b>v2.27.0</b> · 2026-12-21<br>사진 + 음악 + 가사로 자막이 흐르는 영상</div>
     <details id="verBox" style="margin-top:6px;">
       <summary style="cursor:pointer; color:#0f9d63; font-weight:700; list-style:none;">수정 이력 보기</summary>
-      <span id="appVersion" style="opacity:0.7; display:inline-block; text-align:left; margin-top:8px; line-height:1.9;">v2.25.0 · 2026-12-20 · <b>🔁 1절만 맞추고 나머지 절 채우기</b> (친구 제안)<br>&nbsp;&nbsp;&nbsp;&nbsp;1절을 영상으로 확인해 맞추신 뒤 누르면, 그 <b>줄 간격을 그대로</b> 2·3·4·5절에 붙입니다<br>&nbsp;&nbsp;&nbsp;&nbsp;악보에 안 적힌 <b>늘임표·늘어짐까지 1절에 이미 들어 있어</b> 같이 따라갑니다<br>&nbsp;&nbsp;&nbsp;&nbsp;실측(애니 로리 18줄, 손 타이밍과 맞댐) — 최대 <b>0.88초</b> · 1초 넘는 줄 <b>0/18</b><br>&nbsp;&nbsp;&nbsp;&nbsp;절끼리 부르는 속도가 0.88초까지 달라 0 이 되지는 않습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;간주가 있으면 그 절 첫 줄만 찍어 두시면 됩니다 — 찍어 둔 절은 그 자리를 그대로 씁니다<br>v2.24.0 · 2026-12-20 · <b>⏱ 타이밍 통째로 옮기기</b> — 세 가지<br>&nbsp;&nbsp;&nbsp;&nbsp;① <b>전체</b> · ② <b>이 줄부터 끝까지</b> · ③ <b>이 줄만</b> — 몇 초인지 적고 <b>◀ 당기기(빨리 뜨게)</b> 또는 <b>밀기(늦게 뜨게) ▶</b><br>&nbsp;&nbsp;&nbsp;&nbsp;②가 핵심입니다 — 늘임표처럼 한 군데서 틀어지면 <b>그 뒤가 전부</b> 밀립니다. 한 번에 고쳐집니다<br>&nbsp;&nbsp;&nbsp;&nbsp;0초 밑·곡 끝 너머로는 안 가고, 옮긴 뒤 순서가 꼬인 줄이 있으면 번호를 짚어 줍니다<br>v2.23.0 · 2026-12-20 · <b>자막 쪽지를 마우스로 끌어 옮기기 — 제대로 되게 고침</b><br>&nbsp;&nbsp;&nbsp;&nbsp;① 전에는 마우스가 쪽지 밖으로 조금만 나가도 <b>끊겼습니다</b>. 이제 창 전체에서 받아 어디로 끌든 따라옵니다<br>&nbsp;&nbsp;&nbsp;&nbsp;② 끄는 동안 화면 위에 <b>「3번 줄 → 00:18 (18.5초)」</b>가 크게 뜹니다<br>&nbsp;&nbsp;&nbsp;&nbsp;③ 놓으면 그 자리 <b>2초 전부터 바로 들려 줍니다</b> — 맞는지 귀로 확인<br>&nbsp;&nbsp;&nbsp;&nbsp;④ <b>↔ 곡 전체 보기</b> 단추 — 3분 곡이 7,640px 이라 뒤쪽 줄을 끌려면 한참 밀어야 했습니다. 누르면 한 화면에 다 들어옵니다<br>v2.22.0 · 2026-12-20 · <b>「▶ 이동」이 소리를 안 내던 것 수정</b>(자리만 옮기고 재생은 안 해서, 눌러도 아무 일도 안 일어난 것처럼 보였습니다 — 「이 단추는 안 된다」고 느끼게 만든 바로 그것입니다)<br>&nbsp;&nbsp;&nbsp;&nbsp;→ 이름을 <b>「▶ 여기 듣기」</b>로 바꾸고, 누르면 <b>그 줄 3초 전부터 바로 들려 줍니다</b><br>&nbsp;&nbsp;&nbsp;&nbsp;→ 줄 목록 위에 <b>세 단추가 각각 무엇을 하는지</b> 적었습니다 (줄 글씨 누름 · ✏️ · ▶ 여기 듣기)<br>v2.21.1 · 2026-12-20 · 안내 글에서 곡집 이름을 뺌<br>v2.21.0 · 2026-12-20 · <b>🎼 악보 사진으로 줄 길이 맞추기</b> — 밀림의 뿌리를 뽑았습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;악보에서 <b>단(段)마다 몇 마디인지</b>만 셉니다(음표 길이는 읽지 않습니다). 그 비율로 나눕니다<br>&nbsp;&nbsp;&nbsp;&nbsp;실측한 어느 악보 — 줄 길이 <b>8 : 7 : 8 : 9</b> 마디. 0.2초 만에 읽습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;⏺ 두 개만 찍고 1절을 채워 재 봄 : 균등 <b>2.80 11.15 19.50 27.85</b> ↔ 악보 비율 <b>2.80 11.15 18.46 26.81</b> (악보대로와 완전히 같음)<br>&nbsp;&nbsp;&nbsp;&nbsp;→ 3·4번 줄의 <b>1.04초 밀림이 0초</b>가 됩니다. 읽은 비율은 손으로 고칠 수도 있습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;※ 늘임표(⌒)는 악보로도 몇 초인지 모릅니다 — 그 줄만 ⏺ 로 찍으십시오<br>v2.20.1 · 2026-12-20 · <b>안내를 「두 줄에 하나씩」으로 바로잡음</b>(v2.20.0 은 「절마다 첫 줄과 끝 줄」이라 했는데, <b>간주가 없는 곡</b>에는 안 맞는 말이었습니다. 밀리는 참된 까닭은 <b>⏺ 사이가 멀다</b>는 것입니다 — 사이가 멀수록 그 안에서 밀립니다)<br>&nbsp;&nbsp;&nbsp;&nbsp;실측(애니 로리 18줄) — 네 줄에 하나 <b>4.9초</b> · 세 줄에 하나 <b>4.2초</b> · 두 줄에 하나 <b>3.4초</b> · 길게 쉬는 자리까지 찍으면 <b>0.8초</b><br>&nbsp;&nbsp;&nbsp;&nbsp;→ 채운 뒤 <b>사이가 먼 덩어리의 한가운데 줄</b>을 짚어 줍니다<br>v2.20.0 · 2026-12-20 · <b>자막이 몇 초씩 뒤로 밀리던 것 — 까닭을 찾아 재고 고침</b><br>&nbsp;&nbsp;&nbsp;&nbsp;까닭 : 두 점 사이를 <b>똑같이</b> 나누기 때문에, 절이 끝나고 간주가 있으면 그만큼 가사가 뒤로 밀립니다<br>&nbsp;&nbsp;&nbsp;&nbsp;실측(애니 로리 18줄, 손 타이밍과 맞댐) — <b>절 시작만 찍으면 최대 6.9초</b>(1초 넘는 줄 14/18), <b>절 시작+끝을 찍으면 최대 0.8초</b>(1초 넘는 줄 0/18)<br>&nbsp;&nbsp;&nbsp;&nbsp;→ 안내를 「<b>절마다 첫 줄과 끝 줄</b>」로 바꾸고, 끝 줄을 안 찍으셨으면 <b>몇 번 줄인지 짚어 줍니다</b>(▶ 여기 들어 보기 포함)<br>&nbsp;&nbsp;&nbsp;&nbsp;※ 글자 수에 비례해 나누는 방법도 재 봤으나 더 나빠서 쓰지 않습니다(절 시작+끝에서 0.79 → 1.47초)<br>v2.19.0 · 2026-12-20 · <b>다섯 가지</b>(12-20 친구 요청)<br>&nbsp;&nbsp;&nbsp;&nbsp;① 맨 위에 <b>🔄 최신판 받기</b> 단추 — 브라우저가 옛 파일을 물고 있어 「고쳤는데 그대로」이던 것<br>&nbsp;&nbsp;&nbsp;&nbsp;② <b>찍어 둔 점을 다음에 열면 저절로 불러옵니다</b> — 고칠 줄만 다시 찍으면 됩니다<br>&nbsp;&nbsp;&nbsp;&nbsp;③ <b>채운 뒤 수상한 데를 짚어 줍니다</b> — 「9번~14번 한 줄에 15.2초(다른 곳은 7.9초)」 + <b>▶ 여기 들어 보기</b>. 영상을 두 번 만들 일이 없습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;④ <b>옵션을 기억합니다</b> — 제목만 빼고 지난번 설정 그대로<br>&nbsp;&nbsp;&nbsp;&nbsp;⑤ <b>수정 이력은 최근 3판만</b> 보이고 나머지는 접었습니다<br>v2.18.2 · 2026-12-20 · <b>안내문의 칸 번호가 화면과 달랐던 것 수정</b>(칸 번호는 화면에 보이는 차례대로 다시 매겨집니다 — 가사가 1번, 음원이 2번입니다. 그런데 안내문에는 번호를 손으로 적어 두어 「6단계로」처럼 <b>없는 단계</b>를 가리켰습니다. 이제 그때그때 화면에서 읽어다 씁니다 · 영상 만들기 칸은 번호가 없으므로 <b>「맨 위 🎬 영상 만들기 칸」</b>이라고 적습니다)<br>v2.18.1 · 2026-12-20 · <b>「점만 찍고 채우기를 안 눌렀다」를 짚어 줍니다</b>(점을 찍어 둔 것은 아직 타이밍이 아닙니다 — 영상 만들기를 누르면 「⚡ 나머지 줄 전부 채우기를 먼저 누르십시오」라고 말해 줍니다) · <b>노래가 끝나면 ⚡ 칸이 그 자리에서 알려 줍니다</b>(시계만 끝 시각에 멈춰 있어 계속 돌아가는 것처럼 보이던 것)<br>v2.18.0 · 2026-12-20 · <b>⚡ 칸을 쓸 만하게 고침</b>(12-20 친구 PC 시험)<br>&nbsp;&nbsp;&nbsp;&nbsp;① <b>자리 옮기는 막대</b>와 <b>⏮ 처음 · ◀ 5초 · 5초 ▶</b> — 전에는 「5초」 하나뿐이라 곡 끝에서 1절로 돌아오려면 38번을 눌러야 했습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;② <b>노래가 끝까지 가 있으면 안 찍습니다</b> — 전에는 1번 줄이 「곡 끝」(190.0초)으로 찍혔습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;③ <b>⏺ 를 또 눌러도 안 지워집니다</b> — 새 시각으로 덮어씁니다. 지우려면 줄 옆의 <b>✕</b><br>&nbsp;&nbsp;&nbsp;&nbsp;④ <b>이미 찍은 앞뒤 점과 순서가 어긋나면 찍지 않고</b> 어느 줄이 걸리는지 말해 줍니다<br>&nbsp;&nbsp;&nbsp;&nbsp;⑤ 칸 이름을 <b>「⚡ 타이밍 자동 채우기 — 세 군데만 찍으면 끝」</b>으로 · 단추를 <b>「⚡ 나머지 줄 전부 채우기」</b>로<br>&nbsp;&nbsp;&nbsp;&nbsp;⑥ 음원이 없을 때 <b>「맨 위 ①음원 넣기 에서 고르십시오」</b>라고 적고 그 칸으로 데려갑니다<br>v2.17.1 · 2026-12-20 · <b>가사를 고쳐도 ⚡ 에 찍어 둔 점이 안 지워집니다</b>(전에는 가사를 한 글자만 고쳐도 찍은 점이 전부 사라져 처음부터 다시 찍어야 했습니다 — 줄을 덧붙이면 그 점들이 글자를 따라 옮겨 가고, 「⚡ 채우기」만 다시 누르면 새 줄까지 채워집니다)<br>v2.17.0 · 2026-12-20 · <b>타이밍이 엉뚱하게 찍히던 것 네 가지 수정</b>(12-20 PC 시험)<br>&nbsp;&nbsp;&nbsp;&nbsp;① <b>음원이 끝까지 간 뒤에는 안 찍습니다</b> — 전에는 그 뒤로 누른 줄이 모두 같은 「끝 시간」으로 찍혔습니다(17~20번이 전부 03:10)<br>&nbsp;&nbsp;&nbsp;&nbsp;② <b>앞뒤 줄과 순서가 어긋나면 찍지 않고 알려 줍니다</b> — 전에는 찍은 뒤에 빨간 ⚠️ 로만 알려 줬습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;③ <b>빨간 ⚠️ 가 진짜 범인을 가리킵니다</b> — 전에는 가운데 한 줄이 늦게 찍히면 그 뒤의 멀쩡한 줄이 전부 빨개지고 정작 범인은 깨끗했습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;④ <b>시간을 아직 안 찍은 줄의 가사가 사라지지 않습니다</b> — 전에는 LRC 칸에서 빠져 「가사 마지막 부분」을 다시 넣어야 했습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;⑤ 영상 만들기가 <b>음원이 끝나면 바로 마무리</b>합니다(끝부분에서 멈추던 것 예방)<br>v2.16.0 · 2026-12-17 · <b>⚡ 반자동 — 덩어리마다 한 번씩</b>(처음 만든 가사영상의 손 타이밍과 맞대 재 봤습니다 — 두 점만 찍는 방식은 최대 오차 <b>7.3초</b>였습니다. 자막 한 줄이 평균 7.9초이니 한 줄이 통째로 밀립니다. 간주가 길어서 그렇습니다)<br>&nbsp;&nbsp;&nbsp;&nbsp;→ 이제 <b>1절 첫 줄 · 2절 첫 줄 · 마지막 줄</b>처럼 덩어리가 바뀌는 줄의 ⏺ 만 누르면 됩니다. <b>세 번 찍어 최대 오차 0.79초</b>(같은 곡 실측)<br>v2.14.1 · 2026-12-16 · <b>아이폰에서 「곡 길이를 못 읽었습니다」가 뜨던 것 수정</b>(재생기로 못 재면 음원 파일을 직접 뜯어서 잽니다 — 이제 아이폰에서도 ⚡반자동이 돕니다)<br>v2.14.0 · 2026-12-16 · <b>아이폰에서 영상에 소리가 안 들어가던 것 — 고쳐 봄</b>(단추를 누른 그 순간에 소리 장치를 깨우고, 만들기가 그 상자를 그대로 씁니다 · 아이폰에는 「소리가 나는지 들어 보십시오」 안내도 띄웁니다)<br>v2.13.2 · 2026-12-16 · <b>claude.ai 시험 링크에서도 영상을 받을 수 있게</b>(그 쪽은 안전 상자라 내려받기 단추가 아무 일도 안 하던 것 — 깃허브·PC 는 전과 같습니다)<br>v2.13.1 · 2026-12-16 · <b>「파일이 안 보입니까?」 안내를 접지 않음</b>(설명을 다 접으면서 이것까지 숨겨져, 정작 막혔을 때 못 보던 것 — 12-16 아이폰 시험)<br>v2.13.0 · 2026-12-15 · <b>「영상 만들기」 화면을 제일 위로</b>(들어오면 무엇이 나오는 도구인지 바로 보입니다 · 재료가 없으면 어느 단추를 눌러도 1단계로 내려갑니다)<br>v2.12.1 · 2026-12-15 · <b>「영상 만들기」와 미리보기 칸을 하나로 합침</b>(따로 떨어진 두 상자였습니다 · 만들기 → 진행 → 받기가 한 칸에서 보입니다)<br>v2.12.0 · 2026-12-15 · <b>⚡ 반자동 완성</b>(가사 줄 수로 곡 길이를 고르게 나눠 타이밍을 저절로 채웁니다 · 맞추기를 건너뛰고 바로 영상을 볼 수 있습니다 · 어긋나면 4단계에서 고치십시오)<br>v2.11.0 · 2026-12-15 · <b>화면을 단순하게</b>(단계마다 길던 설명을 전부 접고 <b>❓ 도움말</b> 한 곳에 모았습니다 · 예전처럼 보시려면 「설명 접기/보이기」를 누르십시오)<br>v2.10.1 · 2026-12-08 · <b>줄을 누르려다 숫자 칸이 눌려 숫자판이 뜨던 것 막음</b>(시간을 손으로 고칠 때만 연필 단추를 누릅니다) · <b>타이밍 맞추는 동안 폰 화면이 안 꺼지게</b> · 갤럭시에서 가로·세로 표시가 빈 네모로 나오던 것 수정<br>v2.10.0 · 2026-12-08 · <b>사진·음원 임시 담아 두기</b>(만든 뒤 고칠 것이 생겨도 사진·음원을 다시 고를 필요 없음 · 한 벌만 담겨 용량이 쌓이지 않음 · 파일은 기기 밖으로 안 나감)<br>v2.9.7 · 2026-12-08 · <b>화면 비율을 고르는 자리를 아래 6번 칸 하나로 모음</b>(5번 옵션에는 지금이 가로인지 세로인지만 보입니다 — 두 군데서 고르다 어긋나던 것)<br>v2.9.6 · 2026-12-08 · <b>닉네임 기본값을 「에브리바디」로</b><br>v2.9.5 · 2026-12-08 · <b>제목·채널·닉네임의 네모 상자를 없앰</b>(글씨만 나옵니다 · 가사 자막과 같은 검은 외곽선으로 배경 위에서도 읽힘 · 예전처럼 상자를 쓰시려면 「제목·닉네임·채널에 네모 상자 넣기」를 체크하십시오)<br>v2.9.4 · 2026-12-08 · <b>영문 가사 칸을 기본으로 접음</b>(필요하면 눌러서 펼침 · 이미 넣어 둔 영문이 있으면 저절로 펼쳐짐)<br>v2.9.3 · 2026-11-21 · <b>「만드는 중에는 새로고침(F5)을 누르지 마십시오」 빨간 안내 추가</b>(넣어 둔 사진·음악·가사가 사라집니다 · 가사를 바꾸려면 글 파일을 끌어다 놓으십시오)<br>v2.9.2 · 2026-10-23 · <b>「전주」「간주」가 자막에 찍히던 것 수정</b>(괄호 없어도 인식) · 영문 가사 붙여넣기 버튼 · 보관 이름이 「전주」로 되던 것 수정 · 타이밍 안내 문구 · <b>「시간이 틀렸을 때 고치는 법」 접는 안내</b> · <b>가사 줄 수를 넣는 순간 보여 줌</b> · 「후렴」 「1절」 「intro」 「chorus」도 자막에 안 뜨게 · <b>**굵게** 별표가 자막에 찍히던 것 수정</b> · <b>받은 영상을 이름으로 찾는 법 안내</b> · 안드로이드에서 사진·음원 고르는 법(길게 누르기) · 검색·카톡 공유용 설명 꼬리표 추가 · <b>영문 줄이 밀리던 것 수정</b>(``` 같은 잡줄 자동 제외 · 줄 수 맞춤 표시)<br>v2.9.1 · 2026-10-23 · 버튼 이름을 「가사 붙여넣기 / 카톡·메모로 복사」로 — 어디서 와서 어디로 가는지 보이게<br>v2.9.0 · 2026-10-23 · <b>가사 보관함</b>(곡 이름으로 담아 두면 가사와 타이밍이 같이 돌아옵니다) · <b>📋 복사</b> 버튼 · 자동저장 안내 문구<br>v2.8.4 · 2026-10-23 · 펼친 단계 맨 아래에 「▲ 이 단계 접기」 버튼 추가 (끝까지 내려간 자리에서 바로 접힘)<br>v2.8.3 · 2026-10-23 · 단계 안내문을 한 줄로 · 4단계 제목을 짧게 · 화살표를 수정 이력과 같은 방식(▶ ▼)으로 통일<br>v2.8.2 · 2026-10-23 · 수정 이력을 접었다 펴는 방식으로 (화면이 길어지지 않게)<br>v2.8.1 · 2026-10-22 · 줄을 누르면 재생이 처음으로 되돌아가던 것 수정 · 폰에서 가사를 아래 한 줄로 내리고 「▶ 이동」을 오른쪽 끝으로<br>v2.8.0 · 2026-10-22 · 폰에서 줄 목록을 눌러도 시간이 안 찍히던 것 수정 · 사진을 여러 번 나눠 고를 수 있게 함 · 「대기 중」에 안내 문구 붙임<br>v2.7.1 · 2026-10-19 · 2·3단계를 누르면 화면이 지나치던 것 수정<br>v2.7.0 · 2026-10-19 · 6단계를 접었다 펴는 방식으로 — 화면 길이 70% 줄임<br>v2.6.0 · 2026-08-20 · 갤럭시 파일 선택 문제 해결 (형식 제한 없앰)<br>v2.5.4 · 2026-08-19 · 채널 표시 · 가로/세로 선택 · 글꼴 멈춤 수정 · 문구 정리<br>v2.2.0 · 2026-08-18 · 이름 변경 · 가사 칸 맨 위로 · 인앱 브라우저 안내<br>v2.0.1 · 2026-08-15 · 자막 잘림 수정</span>
+      <span id="appVersion" style="opacity:0.7; display:inline-block; text-align:left; margin-top:8px; line-height:1.9;">v2.27.0 · 2026-12-21 · <b>🖼 사진 차례를 고를 수 있습니다</b><br>&nbsp;&nbsp;&nbsp;&nbsp;전에는 <b>고른 차례대로만</b> 나왔습니다. 이제 작은 그림으로 차례가 보이고 바꿀 수 있습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;<b>🔀 아무렇게나 섞기</b> · <b>↺ 고른 차례로</b> · <b>⇄ 거꾸로</b> · 그림마다 <b>◀ ▶</b> 로 옮기고 <b>✕</b> 로 뺍니다<br>&nbsp;&nbsp;&nbsp;&nbsp;실측 : 거꾸로 해 놓고 영상을 만드니 뒷 사진이 1초에, 앞 사진이 9초에 나왔습니다 ✅<br>v2.26.0 · 2026-12-20 · <b>자막 겹침(디졸브)을 눈에 보이게</b><br>&nbsp;&nbsp;&nbsp;&nbsp;기능은 처음부터 있었습니다 — 다만 이름이 <b>「전환 효과 (초)」</b>라 무슨 뜻인지 알 수 없었습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;→ <b>「자막 겹침 — 디졸브 (초)」</b>로 바꾸고, 0.5초가 아니라 <b>0.1초 단위</b>로 조절됩니다<br>&nbsp;&nbsp;&nbsp;&nbsp;→ 「다음 가사가 이만큼 먼저 겹쳐 나오면서 앞 가사가 서서히 사라집니다」 설명을 붙였습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;실측 : 겹침 2초로 영상을 만들어 재 보니 5.6~6.8초 사이에 <b>두 줄이 같이 보입니다</b> ✅<br>&nbsp;&nbsp;&nbsp;&nbsp;기본 1초는 짧아 눈에 잘 안 띕니다 — <b>2~3</b>으로 올리시면 확실히 보입니다<br>v2.25.0 · 2026-12-20 · <b>🔁 1절만 맞추고 나머지 절 채우기</b> (친구 제안)<br>&nbsp;&nbsp;&nbsp;&nbsp;1절을 영상으로 확인해 맞추신 뒤 누르면, 그 <b>줄 간격을 그대로</b> 2·3·4·5절에 붙입니다<br>&nbsp;&nbsp;&nbsp;&nbsp;악보에 안 적힌 <b>늘임표·늘어짐까지 1절에 이미 들어 있어</b> 같이 따라갑니다<br>&nbsp;&nbsp;&nbsp;&nbsp;실측(애니 로리 18줄, 손 타이밍과 맞댐) — 최대 <b>0.88초</b> · 1초 넘는 줄 <b>0/18</b><br>&nbsp;&nbsp;&nbsp;&nbsp;절끼리 부르는 속도가 0.88초까지 달라 0 이 되지는 않습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;간주가 있으면 그 절 첫 줄만 찍어 두시면 됩니다 — 찍어 둔 절은 그 자리를 그대로 씁니다<br>v2.24.0 · 2026-12-20 · <b>⏱ 타이밍 통째로 옮기기</b> — 세 가지<br>&nbsp;&nbsp;&nbsp;&nbsp;① <b>전체</b> · ② <b>이 줄부터 끝까지</b> · ③ <b>이 줄만</b> — 몇 초인지 적고 <b>◀ 당기기(빨리 뜨게)</b> 또는 <b>밀기(늦게 뜨게) ▶</b><br>&nbsp;&nbsp;&nbsp;&nbsp;②가 핵심입니다 — 늘임표처럼 한 군데서 틀어지면 <b>그 뒤가 전부</b> 밀립니다. 한 번에 고쳐집니다<br>&nbsp;&nbsp;&nbsp;&nbsp;0초 밑·곡 끝 너머로는 안 가고, 옮긴 뒤 순서가 꼬인 줄이 있으면 번호를 짚어 줍니다<br>v2.23.0 · 2026-12-20 · <b>자막 쪽지를 마우스로 끌어 옮기기 — 제대로 되게 고침</b><br>&nbsp;&nbsp;&nbsp;&nbsp;① 전에는 마우스가 쪽지 밖으로 조금만 나가도 <b>끊겼습니다</b>. 이제 창 전체에서 받아 어디로 끌든 따라옵니다<br>&nbsp;&nbsp;&nbsp;&nbsp;② 끄는 동안 화면 위에 <b>「3번 줄 → 00:18 (18.5초)」</b>가 크게 뜹니다<br>&nbsp;&nbsp;&nbsp;&nbsp;③ 놓으면 그 자리 <b>2초 전부터 바로 들려 줍니다</b> — 맞는지 귀로 확인<br>&nbsp;&nbsp;&nbsp;&nbsp;④ <b>↔ 곡 전체 보기</b> 단추 — 3분 곡이 7,640px 이라 뒤쪽 줄을 끌려면 한참 밀어야 했습니다. 누르면 한 화면에 다 들어옵니다<br>v2.22.0 · 2026-12-20 · <b>「▶ 이동」이 소리를 안 내던 것 수정</b>(자리만 옮기고 재생은 안 해서, 눌러도 아무 일도 안 일어난 것처럼 보였습니다 — 「이 단추는 안 된다」고 느끼게 만든 바로 그것입니다)<br>&nbsp;&nbsp;&nbsp;&nbsp;→ 이름을 <b>「▶ 여기 듣기」</b>로 바꾸고, 누르면 <b>그 줄 3초 전부터 바로 들려 줍니다</b><br>&nbsp;&nbsp;&nbsp;&nbsp;→ 줄 목록 위에 <b>세 단추가 각각 무엇을 하는지</b> 적었습니다 (줄 글씨 누름 · ✏️ · ▶ 여기 듣기)<br>v2.21.1 · 2026-12-20 · 안내 글에서 곡집 이름을 뺌<br>v2.21.0 · 2026-12-20 · <b>🎼 악보 사진으로 줄 길이 맞추기</b> — 밀림의 뿌리를 뽑았습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;악보에서 <b>단(段)마다 몇 마디인지</b>만 셉니다(음표 길이는 읽지 않습니다). 그 비율로 나눕니다<br>&nbsp;&nbsp;&nbsp;&nbsp;실측한 어느 악보 — 줄 길이 <b>8 : 7 : 8 : 9</b> 마디. 0.2초 만에 읽습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;⏺ 두 개만 찍고 1절을 채워 재 봄 : 균등 <b>2.80 11.15 19.50 27.85</b> ↔ 악보 비율 <b>2.80 11.15 18.46 26.81</b> (악보대로와 완전히 같음)<br>&nbsp;&nbsp;&nbsp;&nbsp;→ 3·4번 줄의 <b>1.04초 밀림이 0초</b>가 됩니다. 읽은 비율은 손으로 고칠 수도 있습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;※ 늘임표(⌒)는 악보로도 몇 초인지 모릅니다 — 그 줄만 ⏺ 로 찍으십시오<br>v2.20.1 · 2026-12-20 · <b>안내를 「두 줄에 하나씩」으로 바로잡음</b>(v2.20.0 은 「절마다 첫 줄과 끝 줄」이라 했는데, <b>간주가 없는 곡</b>에는 안 맞는 말이었습니다. 밀리는 참된 까닭은 <b>⏺ 사이가 멀다</b>는 것입니다 — 사이가 멀수록 그 안에서 밀립니다)<br>&nbsp;&nbsp;&nbsp;&nbsp;실측(애니 로리 18줄) — 네 줄에 하나 <b>4.9초</b> · 세 줄에 하나 <b>4.2초</b> · 두 줄에 하나 <b>3.4초</b> · 길게 쉬는 자리까지 찍으면 <b>0.8초</b><br>&nbsp;&nbsp;&nbsp;&nbsp;→ 채운 뒤 <b>사이가 먼 덩어리의 한가운데 줄</b>을 짚어 줍니다<br>v2.20.0 · 2026-12-20 · <b>자막이 몇 초씩 뒤로 밀리던 것 — 까닭을 찾아 재고 고침</b><br>&nbsp;&nbsp;&nbsp;&nbsp;까닭 : 두 점 사이를 <b>똑같이</b> 나누기 때문에, 절이 끝나고 간주가 있으면 그만큼 가사가 뒤로 밀립니다<br>&nbsp;&nbsp;&nbsp;&nbsp;실측(애니 로리 18줄, 손 타이밍과 맞댐) — <b>절 시작만 찍으면 최대 6.9초</b>(1초 넘는 줄 14/18), <b>절 시작+끝을 찍으면 최대 0.8초</b>(1초 넘는 줄 0/18)<br>&nbsp;&nbsp;&nbsp;&nbsp;→ 안내를 「<b>절마다 첫 줄과 끝 줄</b>」로 바꾸고, 끝 줄을 안 찍으셨으면 <b>몇 번 줄인지 짚어 줍니다</b>(▶ 여기 들어 보기 포함)<br>&nbsp;&nbsp;&nbsp;&nbsp;※ 글자 수에 비례해 나누는 방법도 재 봤으나 더 나빠서 쓰지 않습니다(절 시작+끝에서 0.79 → 1.47초)<br>v2.19.0 · 2026-12-20 · <b>다섯 가지</b>(12-20 친구 요청)<br>&nbsp;&nbsp;&nbsp;&nbsp;① 맨 위에 <b>🔄 최신판 받기</b> 단추 — 브라우저가 옛 파일을 물고 있어 「고쳤는데 그대로」이던 것<br>&nbsp;&nbsp;&nbsp;&nbsp;② <b>찍어 둔 점을 다음에 열면 저절로 불러옵니다</b> — 고칠 줄만 다시 찍으면 됩니다<br>&nbsp;&nbsp;&nbsp;&nbsp;③ <b>채운 뒤 수상한 데를 짚어 줍니다</b> — 「9번~14번 한 줄에 15.2초(다른 곳은 7.9초)」 + <b>▶ 여기 들어 보기</b>. 영상을 두 번 만들 일이 없습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;④ <b>옵션을 기억합니다</b> — 제목만 빼고 지난번 설정 그대로<br>&nbsp;&nbsp;&nbsp;&nbsp;⑤ <b>수정 이력은 최근 3판만</b> 보이고 나머지는 접었습니다<br>v2.18.2 · 2026-12-20 · <b>안내문의 칸 번호가 화면과 달랐던 것 수정</b>(칸 번호는 화면에 보이는 차례대로 다시 매겨집니다 — 가사가 1번, 음원이 2번입니다. 그런데 안내문에는 번호를 손으로 적어 두어 「6단계로」처럼 <b>없는 단계</b>를 가리켰습니다. 이제 그때그때 화면에서 읽어다 씁니다 · 영상 만들기 칸은 번호가 없으므로 <b>「맨 위 🎬 영상 만들기 칸」</b>이라고 적습니다)<br>v2.18.1 · 2026-12-20 · <b>「점만 찍고 채우기를 안 눌렀다」를 짚어 줍니다</b>(점을 찍어 둔 것은 아직 타이밍이 아닙니다 — 영상 만들기를 누르면 「⚡ 나머지 줄 전부 채우기를 먼저 누르십시오」라고 말해 줍니다) · <b>노래가 끝나면 ⚡ 칸이 그 자리에서 알려 줍니다</b>(시계만 끝 시각에 멈춰 있어 계속 돌아가는 것처럼 보이던 것)<br>v2.18.0 · 2026-12-20 · <b>⚡ 칸을 쓸 만하게 고침</b>(12-20 친구 PC 시험)<br>&nbsp;&nbsp;&nbsp;&nbsp;① <b>자리 옮기는 막대</b>와 <b>⏮ 처음 · ◀ 5초 · 5초 ▶</b> — 전에는 「5초」 하나뿐이라 곡 끝에서 1절로 돌아오려면 38번을 눌러야 했습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;② <b>노래가 끝까지 가 있으면 안 찍습니다</b> — 전에는 1번 줄이 「곡 끝」(190.0초)으로 찍혔습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;③ <b>⏺ 를 또 눌러도 안 지워집니다</b> — 새 시각으로 덮어씁니다. 지우려면 줄 옆의 <b>✕</b><br>&nbsp;&nbsp;&nbsp;&nbsp;④ <b>이미 찍은 앞뒤 점과 순서가 어긋나면 찍지 않고</b> 어느 줄이 걸리는지 말해 줍니다<br>&nbsp;&nbsp;&nbsp;&nbsp;⑤ 칸 이름을 <b>「⚡ 타이밍 자동 채우기 — 세 군데만 찍으면 끝」</b>으로 · 단추를 <b>「⚡ 나머지 줄 전부 채우기」</b>로<br>&nbsp;&nbsp;&nbsp;&nbsp;⑥ 음원이 없을 때 <b>「맨 위 ①음원 넣기 에서 고르십시오」</b>라고 적고 그 칸으로 데려갑니다<br>v2.17.1 · 2026-12-20 · <b>가사를 고쳐도 ⚡ 에 찍어 둔 점이 안 지워집니다</b>(전에는 가사를 한 글자만 고쳐도 찍은 점이 전부 사라져 처음부터 다시 찍어야 했습니다 — 줄을 덧붙이면 그 점들이 글자를 따라 옮겨 가고, 「⚡ 채우기」만 다시 누르면 새 줄까지 채워집니다)<br>v2.17.0 · 2026-12-20 · <b>타이밍이 엉뚱하게 찍히던 것 네 가지 수정</b>(12-20 PC 시험)<br>&nbsp;&nbsp;&nbsp;&nbsp;① <b>음원이 끝까지 간 뒤에는 안 찍습니다</b> — 전에는 그 뒤로 누른 줄이 모두 같은 「끝 시간」으로 찍혔습니다(17~20번이 전부 03:10)<br>&nbsp;&nbsp;&nbsp;&nbsp;② <b>앞뒤 줄과 순서가 어긋나면 찍지 않고 알려 줍니다</b> — 전에는 찍은 뒤에 빨간 ⚠️ 로만 알려 줬습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;③ <b>빨간 ⚠️ 가 진짜 범인을 가리킵니다</b> — 전에는 가운데 한 줄이 늦게 찍히면 그 뒤의 멀쩡한 줄이 전부 빨개지고 정작 범인은 깨끗했습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;④ <b>시간을 아직 안 찍은 줄의 가사가 사라지지 않습니다</b> — 전에는 LRC 칸에서 빠져 「가사 마지막 부분」을 다시 넣어야 했습니다<br>&nbsp;&nbsp;&nbsp;&nbsp;⑤ 영상 만들기가 <b>음원이 끝나면 바로 마무리</b>합니다(끝부분에서 멈추던 것 예방)<br>v2.16.0 · 2026-12-17 · <b>⚡ 반자동 — 덩어리마다 한 번씩</b>(처음 만든 가사영상의 손 타이밍과 맞대 재 봤습니다 — 두 점만 찍는 방식은 최대 오차 <b>7.3초</b>였습니다. 자막 한 줄이 평균 7.9초이니 한 줄이 통째로 밀립니다. 간주가 길어서 그렇습니다)<br>&nbsp;&nbsp;&nbsp;&nbsp;→ 이제 <b>1절 첫 줄 · 2절 첫 줄 · 마지막 줄</b>처럼 덩어리가 바뀌는 줄의 ⏺ 만 누르면 됩니다. <b>세 번 찍어 최대 오차 0.79초</b>(같은 곡 실측)<br>v2.14.1 · 2026-12-16 · <b>아이폰에서 「곡 길이를 못 읽었습니다」가 뜨던 것 수정</b>(재생기로 못 재면 음원 파일을 직접 뜯어서 잽니다 — 이제 아이폰에서도 ⚡반자동이 돕니다)<br>v2.14.0 · 2026-12-16 · <b>아이폰에서 영상에 소리가 안 들어가던 것 — 고쳐 봄</b>(단추를 누른 그 순간에 소리 장치를 깨우고, 만들기가 그 상자를 그대로 씁니다 · 아이폰에는 「소리가 나는지 들어 보십시오」 안내도 띄웁니다)<br>v2.13.2 · 2026-12-16 · <b>claude.ai 시험 링크에서도 영상을 받을 수 있게</b>(그 쪽은 안전 상자라 내려받기 단추가 아무 일도 안 하던 것 — 깃허브·PC 는 전과 같습니다)<br>v2.13.1 · 2026-12-16 · <b>「파일이 안 보입니까?」 안내를 접지 않음</b>(설명을 다 접으면서 이것까지 숨겨져, 정작 막혔을 때 못 보던 것 — 12-16 아이폰 시험)<br>v2.13.0 · 2026-12-15 · <b>「영상 만들기」 화면을 제일 위로</b>(들어오면 무엇이 나오는 도구인지 바로 보입니다 · 재료가 없으면 어느 단추를 눌러도 1단계로 내려갑니다)<br>v2.12.1 · 2026-12-15 · <b>「영상 만들기」와 미리보기 칸을 하나로 합침</b>(따로 떨어진 두 상자였습니다 · 만들기 → 진행 → 받기가 한 칸에서 보입니다)<br>v2.12.0 · 2026-12-15 · <b>⚡ 반자동 완성</b>(가사 줄 수로 곡 길이를 고르게 나눠 타이밍을 저절로 채웁니다 · 맞추기를 건너뛰고 바로 영상을 볼 수 있습니다 · 어긋나면 4단계에서 고치십시오)<br>v2.11.0 · 2026-12-15 · <b>화면을 단순하게</b>(단계마다 길던 설명을 전부 접고 <b>❓ 도움말</b> 한 곳에 모았습니다 · 예전처럼 보시려면 「설명 접기/보이기」를 누르십시오)<br>v2.10.1 · 2026-12-08 · <b>줄을 누르려다 숫자 칸이 눌려 숫자판이 뜨던 것 막음</b>(시간을 손으로 고칠 때만 연필 단추를 누릅니다) · <b>타이밍 맞추는 동안 폰 화면이 안 꺼지게</b> · 갤럭시에서 가로·세로 표시가 빈 네모로 나오던 것 수정<br>v2.10.0 · 2026-12-08 · <b>사진·음원 임시 담아 두기</b>(만든 뒤 고칠 것이 생겨도 사진·음원을 다시 고를 필요 없음 · 한 벌만 담겨 용량이 쌓이지 않음 · 파일은 기기 밖으로 안 나감)<br>v2.9.7 · 2026-12-08 · <b>화면 비율을 고르는 자리를 아래 6번 칸 하나로 모음</b>(5번 옵션에는 지금이 가로인지 세로인지만 보입니다 — 두 군데서 고르다 어긋나던 것)<br>v2.9.6 · 2026-12-08 · <b>닉네임 기본값을 「에브리바디」로</b><br>v2.9.5 · 2026-12-08 · <b>제목·채널·닉네임의 네모 상자를 없앰</b>(글씨만 나옵니다 · 가사 자막과 같은 검은 외곽선으로 배경 위에서도 읽힘 · 예전처럼 상자를 쓰시려면 「제목·닉네임·채널에 네모 상자 넣기」를 체크하십시오)<br>v2.9.4 · 2026-12-08 · <b>영문 가사 칸을 기본으로 접음</b>(필요하면 눌러서 펼침 · 이미 넣어 둔 영문이 있으면 저절로 펼쳐짐)<br>v2.9.3 · 2026-11-21 · <b>「만드는 중에는 새로고침(F5)을 누르지 마십시오」 빨간 안내 추가</b>(넣어 둔 사진·음악·가사가 사라집니다 · 가사를 바꾸려면 글 파일을 끌어다 놓으십시오)<br>v2.9.2 · 2026-10-23 · <b>「전주」「간주」가 자막에 찍히던 것 수정</b>(괄호 없어도 인식) · 영문 가사 붙여넣기 버튼 · 보관 이름이 「전주」로 되던 것 수정 · 타이밍 안내 문구 · <b>「시간이 틀렸을 때 고치는 법」 접는 안내</b> · <b>가사 줄 수를 넣는 순간 보여 줌</b> · 「후렴」 「1절」 「intro」 「chorus」도 자막에 안 뜨게 · <b>**굵게** 별표가 자막에 찍히던 것 수정</b> · <b>받은 영상을 이름으로 찾는 법 안내</b> · 안드로이드에서 사진·음원 고르는 법(길게 누르기) · 검색·카톡 공유용 설명 꼬리표 추가 · <b>영문 줄이 밀리던 것 수정</b>(``` 같은 잡줄 자동 제외 · 줄 수 맞춤 표시)<br>v2.9.1 · 2026-10-23 · 버튼 이름을 「가사 붙여넣기 / 카톡·메모로 복사」로 — 어디서 와서 어디로 가는지 보이게<br>v2.9.0 · 2026-10-23 · <b>가사 보관함</b>(곡 이름으로 담아 두면 가사와 타이밍이 같이 돌아옵니다) · <b>📋 복사</b> 버튼 · 자동저장 안내 문구<br>v2.8.4 · 2026-10-23 · 펼친 단계 맨 아래에 「▲ 이 단계 접기」 버튼 추가 (끝까지 내려간 자리에서 바로 접힘)<br>v2.8.3 · 2026-10-23 · 단계 안내문을 한 줄로 · 4단계 제목을 짧게 · 화살표를 수정 이력과 같은 방식(▶ ▼)으로 통일<br>v2.8.2 · 2026-10-23 · 수정 이력을 접었다 펴는 방식으로 (화면이 길어지지 않게)<br>v2.8.1 · 2026-10-22 · 줄을 누르면 재생이 처음으로 되돌아가던 것 수정 · 폰에서 가사를 아래 한 줄로 내리고 「▶ 이동」을 오른쪽 끝으로<br>v2.8.0 · 2026-10-22 · 폰에서 줄 목록을 눌러도 시간이 안 찍히던 것 수정 · 사진을 여러 번 나눠 고를 수 있게 함 · 「대기 중」에 안내 문구 붙임<br>v2.7.1 · 2026-10-19 · 2·3단계를 누르면 화면이 지나치던 것 수정<br>v2.7.0 · 2026-10-19 · 6단계를 접었다 펴는 방식으로 — 화면 길이 70% 줄임<br>v2.6.0 · 2026-08-20 · 갤럭시 파일 선택 문제 해결 (형식 제한 없앰)<br>v2.5.4 · 2026-08-19 · 채널 표시 · 가로/세로 선택 · 글꼴 멈춤 수정 · 문구 정리<br>v2.2.0 · 2026-08-18 · 이름 변경 · 가사 칸 맨 위로 · 인앱 브라우저 안내<br>v2.0.1 · 2026-08-15 · 자막 잘림 수정</span>
     </details>
   </div>
 </div>
@@ -1146,6 +1164,75 @@ async function fixRecordedBlobForCompatibility(blob, durationSec) {
 // 그래서 한 번에 여러 장을 못 고르는 안드로이드에서는 1장밖에 넣을 수 없었다.
 // 이제는 고를 때마다 「더한다」. 한 장씩 세 번 누르면 세 장이 된다.
 let pickedImages = [];
+let pickedOriginal = [];          /* 고른 차례 그대로 (섞어도 안 바뀜) */
+let thumbUrls = [];
+
+/* ---------- 사진 차례 고르기 (2026-12-21) ----------
+   전에는 고른 차례로만 나왔다. 이제 섞거나 손으로 자리를 옮길 수 있다. */
+function renderThumbs(){
+  const box = document.getElementById('orderBox');
+  const wrap = document.getElementById('imgThumbs');
+  if(!box || !wrap) return;
+  thumbUrls.forEach(u => { try{ URL.revokeObjectURL(u); }catch(e){} });
+  thumbUrls = [];
+  if(pickedImages.length < 1){ box.style.display = 'none'; wrap.innerHTML = ''; return; }
+  box.style.display = 'block';
+  wrap.innerHTML = '';
+  pickedImages.forEach((f, i) => {
+    const u = URL.createObjectURL(f);
+    thumbUrls.push(u);
+    const cell = document.createElement('div');
+    cell.style.cssText = 'width:112px; border:1px solid #cfe3d6; border-radius:9px; background:#fff; padding:5px; text-align:center;';
+    cell.innerHTML =
+      '<div style="position:relative;">'
+      + '<img src="' + u + '" style="width:100%; height:66px; object-fit:cover; border-radius:6px; display:block;">'
+      + '<span style="position:absolute; left:3px; top:3px; background:#0a6b45; color:#fff; font-weight:800; font-size:12px; border-radius:11px; padding:1px 7px;">' + (i+1) + '</span>'
+      + '</div>'
+      + '<div style="display:flex; gap:3px; margin-top:5px; justify-content:center;">'
+      + '<button type="button" data-mv="-1" data-i="' + i + '" style="flex:1; padding:5px 0; font-weight:800; border:1px solid #cfe3d6; background:#fff; border-radius:6px;">◀</button>'
+      + '<button type="button" data-del="' + i + '" style="flex:1; padding:5px 0; font-weight:800; border:1px solid #e3b3b3; background:#fff; color:#c0392b; border-radius:6px;">✕</button>'
+      + '<button type="button" data-mv="1" data-i="' + i + '" style="flex:1; padding:5px 0; font-weight:800; border:1px solid #cfe3d6; background:#fff; border-radius:6px;">▶</button>'
+      + '</div>';
+    wrap.appendChild(cell);
+  });
+}
+(function wireOrder(){
+  const wrap = document.getElementById('imgThumbs');
+  if(!wrap) return;
+  wrap.addEventListener('click', (e) => {
+    const mv = e.target.closest('[data-mv]');
+    if(mv){
+      const i = parseInt(mv.getAttribute('data-i'), 10);
+      const d = parseInt(mv.getAttribute('data-mv'), 10);
+      const j = i + d;
+      if(j < 0 || j >= pickedImages.length) return;
+      const t = pickedImages[i]; pickedImages[i] = pickedImages[j]; pickedImages[j] = t;
+      renderImgList();
+      return;
+    }
+    const del = e.target.closest('[data-del]');
+    if(del){
+      pickedImages.splice(parseInt(del.getAttribute('data-del'), 10), 1);
+      renderImgList();
+    }
+  });
+  const sh = document.getElementById('imgShuffle');
+  if(sh) sh.addEventListener('click', () => {
+    for(let i = pickedImages.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = pickedImages[i]; pickedImages[i] = pickedImages[j]; pickedImages[j] = t;
+    }
+    renderImgList();
+  });
+  const rs = document.getElementById('imgRestore');
+  if(rs) rs.addEventListener('click', () => {
+    pickedImages = pickedOriginal.filter(f => pickedImages.indexOf(f) >= 0);
+    renderImgList();
+  });
+  const rv = document.getElementById('imgReverse');
+  if(rv) rv.addEventListener('click', () => { pickedImages.reverse(); renderImgList(); });
+})();
+
 function renderImgList() {
   const files = pickedImages;
   if (files.length > 20) {
@@ -1161,6 +1248,7 @@ function renderImgList() {
     imgList.innerHTML = '⚠️ 사진이 아닌 것 같은 파일이 ' + bad.length + '개 있습니다: <b>' + bad.map(f => f.name).join(', ') + '</b><br>그래도 진행은 되지만, 화면이 비어 보이면 다른 파일로 골라보세요.<br>선택됨(' + files.length + '장)';
     imgList.style.color = 'var(--warn)';
   }
+  try { renderThumbs(); } catch (e) {}
 }
 
 imagesInput.addEventListener('change', () => {
@@ -1168,7 +1256,7 @@ imagesInput.addEventListener('change', () => {
   if (add.length) {
     // 같은 사진을 두 번 넣는 것만 막는다 (이름+크기가 같으면 같은 것으로 본다)
     add.forEach(f => {
-      if (!pickedImages.some(g => g.name === f.name && g.size === f.size)) pickedImages.push(f);
+      if (!pickedImages.some(g => g.name === f.name && g.size === f.size)) { pickedImages.push(f); pickedOriginal.push(f); }
     });
   }
   imagesInput.value = '';   // 같은 파일을 다시 골라도 change 가 뜨도록 비운다
@@ -1178,6 +1266,7 @@ imagesInput.addEventListener('change', () => {
 const clearImagesBtn = document.getElementById('clearImagesBtn');
 if (clearImagesBtn) clearImagesBtn.addEventListener('click', () => {
   pickedImages = [];
+  pickedOriginal = [];
   imagesInput.value = '';
   renderImgList();
 });
